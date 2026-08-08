@@ -1,553 +1,369 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سيف ❤️ يوري</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: "Tajawal", sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      overflow-x: hidden;
-      color: #fff;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255, 100, 170, 0.35), transparent 35%),
-        radial-gradient(circle at 80% 10%, rgba(255, 210, 235, 0.25), transparent 35%),
-        linear-gradient(135deg, #170018 0%, #330020 45%, #5b082e 100%);
-    }
-
-    .hearts {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .heart {
-      position: absolute;
-      bottom: -60px;
-      color: rgba(255, 214, 231, 0.85);
-      animation: floatHeart linear infinite;
-      text-shadow: 0 0 18px rgba(255, 90, 160, 0.8);
-    }
-
-    @keyframes floatHeart {
-      0% {
-        transform: translateY(0) rotate(0deg) scale(0.7);
-        opacity: 0;
-      }
-      15% { opacity: 1; }
-      100% {
-        transform: translateY(-115vh) rotate(360deg) scale(1.3);
-        opacity: 0;
-      }
-    }
-
-    .page {
-      position: relative;
-      z-index: 2;
-      min-height: 100vh;
-      padding: 28px 18px 60px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .hero {
-      width: min(1050px, 100%);
-      min-height: 88vh;
-      display: grid;
-      place-items: center;
-      text-align: center;
-    }
-
-    .glass {
-      width: 100%;
-      padding: 42px 24px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 34px;
-      background: rgba(255, 255, 255, 0.10);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .glass::before {
-      content: "";
-      position: absolute;
-      inset: -120px auto auto -120px;
-      width: 260px;
-      height: 260px;
-      background: rgba(255, 255, 255, 0.18);
-      border-radius: 50%;
-      filter: blur(8px);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ffeaf4;
-      font-weight: 700;
-      margin-bottom: 22px;
-    }
-
-    h1 {
-      font-size: clamp(44px, 9vw, 110px);
-      line-height: 1.05;
-      font-weight: 800;
-      letter-spacing: -2px;
-      margin-bottom: 12px;
-      text-shadow: 0 0 35px rgba(255, 111, 174, 0.55);
-    }
-
-    .names {
-      background: linear-gradient(90deg, #fff, #ffd1e7, #ff72ad, #fff);
-      background-size: 250%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: shine 4s ease-in-out infinite;
-    }
-
-    @keyframes shine {
-      0%, 100% { background-position: 0%; }
-      50% { background-position: 100%; }
-    }
-
-    .subtitle {
-      max-width: 760px;
-      margin: 0 auto 28px;
-      font-size: clamp(18px, 3vw, 26px);
-      color: #ffe3ef;
-      line-height: 1.8;
-    }
-
-    .date-box {
-      display: inline-block;
-      margin-bottom: 30px;
-      padding: 14px 22px;
-      border-radius: 18px;
-      background: rgba(0, 0, 0, 0.18);
-      color: #fff4f8;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      font-weight: 700;
-    }
-
-    .buttons {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 10px;
-    }
-
-    button, .btn {
-      border: 0;
-      cursor: pointer;
-      padding: 15px 24px;
-      border-radius: 18px;
-      font-size: 17px;
-      font-weight: 800;
-      transition: 0.25s ease;
-      text-decoration: none;
-      color: #fff;
-    }
-
-    .primary {
-      background: linear-gradient(135deg, #ff3d8b, #ff77b7);
-      box-shadow: 0 12px 30px rgba(255, 61, 139, 0.35);
-    }
-
-    .secondary {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    button:hover, .btn:hover {
-      transform: translateY(-4px) scale(1.03);
-      filter: brightness(1.08);
-    }
-
-    section {
-      width: min(1050px, 100%);
-      margin: 28px auto 0;
-    }
-
-    .section-title {
-      font-size: clamp(28px, 5vw, 48px);
-      margin: 22px 0;
-      text-align: center;
-      color: #fff1f7;
-      text-shadow: 0 0 25px rgba(255, 120, 180, 0.45);
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      min-height: 190px;
-      padding: 24px;
-      border-radius: 28px;
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25);
-      backdrop-filter: blur(14px);
-      transition: 0.28s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card::after {
-      content: "❤️";
-      position: absolute;
-      left: 18px;
-      bottom: 12px;
-      font-size: 46px;
-      opacity: 0.13;
-    }
-
-    .card:hover {
-      transform: translateY(-7px);
-      background: rgba(255, 255, 255, 0.15);
-    }
-
-    .card h3 {
-      font-size: 23px;
-      margin-bottom: 12px;
-      color: #ffd5e8;
-    }
-
-    .card p {
-      color: #fff7fa;
-      line-height: 1.9;
-      font-size: 17px;
-    }
-
-    .timeline {
-      display: grid;
-      gap: 16px;
-    }
-
-    .moment {
-      display: flex;
-      gap: 15px;
-      align-items: flex-start;
-      padding: 20px;
-      border-radius: 24px;
-      background: rgba(0, 0, 0, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .circle {
-      width: 48px;
-      height: 48px;
-      min-width: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ff4d9a, #ffc0dc);
-      font-size: 22px;
-      box-shadow: 0 0 25px rgba(255, 80, 155, 0.5);
-    }
-
-    .moment h3 {
-      color: #ffd6e9;
-      margin-bottom: 8px;
-      font-size: 22px;
-    }
-
-    .moment p {
-      color: #fff8fb;
-      line-height: 1.8;
-      font-size: 17px;
-    }
-
-    $1
-
-    .video-wrap {
-      width: min(900px, 100%);
-      margin: 0 auto;
-      padding: 14px;
-      border-radius: 30px;
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.28);
-      backdrop-filter: blur(14px);
-    }
-
-    .video-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      border-radius: 22px;
-      background: rgba(0, 0, 0, 0.35);
-    }
-
-    .video-frame iframe,
-    .video-frame video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .secret-message {
-      display: none;
-      margin-top: 24px;
-      padding: 24px;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.13);
-      color: #fff;
-      font-size: clamp(18px, 3vw, 25px);
-      line-height: 2;
-      animation: pop 0.45s ease forwards;
-    }
-
-    @keyframes pop {
-      from { opacity: 0; transform: scale(0.92) translateY(15px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .counter {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    .count-box {
-      padding: 24px 12px;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      text-align: center;
-    }
-
-    .count-box strong {
-      display: block;
-      font-size: 38px;
-      color: #ffd0e5;
-      margin-bottom: 8px;
-    }
-
-    .count-box span {
-      color: #fff2f7;
-      font-weight: 700;
-    }
-
-    footer {
-      width: min(1050px, 100%);
-      text-align: center;
-      margin: 42px auto 0;
-      padding: 26px;
-      color: #ffe8f2;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      line-height: 1.8;
-      font-size: 17px;
-    }
-
-    .music-note {
-      margin-top: 12px;
-      opacity: 0.85;
-      font-size: 15px;
-    }
-
-    @media (max-width: 600px) {
-      .glass { padding: 34px 18px; border-radius: 26px; }
-      .moment { flex-direction: column; }
-      button, .btn { width: 100%; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>CASE 307 — قصر الروان</title>
+<style>
+:root{--bg:#071018;--panel:#0b151f;--line:#ffffff1b;--txt:#eef5f8;--muted:#9eb0bc;--gold:#e5bd69;--blue:#78c8ef;--good:#75d39a;--bad:#ef7b7b}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05090d;color:var(--txt);font-family:Tahoma,Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;color:var(--txt)}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;background:#111}
+.hidden{display:none!important}.overlay{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 25%,#182735f2,#020509 76%);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.card{width:min(760px,96vw);background:#08121ced;border:1px solid #ffffff20;border-radius:20px;padding:22px;box-shadow:0 32px 100px #000c}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);margin-bottom:7px}.card h1{margin:0 0 10px;font-size:34px}.card p{color:#b9c7d0;line-height:1.85;margin:8px 0}.brief{background:#ffffff08;border:1px solid #ffffff14;border-radius:13px;padding:12px;margin:15px 0;line-height:1.8;font-size:13px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:6px}.field label{font-size:11px;color:#aebbc5}.field input,.field textarea{width:100%;border:1px solid #ffffff1c;background:#050b11;color:#fff;border-radius:11px;padding:11px;outline:none}.field input:focus,.field textarea:focus{border-color:#78c8ef66}.gender{display:flex;gap:8px}.gender button{flex:1;background:#ffffff08;border:1px solid #ffffff18;padding:11px;border-radius:11px}.gender button.active{border-color:#e5bd6966;background:#e5bd6914}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.primary,.secondary,.danger{border-radius:11px;padding:10px 14px;border:1px solid #ffffff1d;background:#142334}.primary{background:#d7ad58;color:#17130d;border-color:#f4d17b;font-weight:700}.secondary{background:#ffffff08}.danger{background:#7e252a}.roomjoin{display:flex;gap:8px;margin-top:9px}.roomjoin input{flex:1;text-transform:uppercase}
+#hud{position:fixed;inset:0;z-index:20;pointer-events:none}.top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.chip{background:#07121ddd;border:1px solid #ffffff19;border-radius:11px;padding:8px 10px;backdrop-filter:blur(8px);font-size:11px;box-shadow:0 8px 25px #0006}.casechip b{display:block;color:#f2d38c;font-size:12px}.casechip span{color:#a5b6c2;font-size:9px}.status{display:flex;gap:7px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;background:#8a8a8a}.dot.ok{background:#68d796;box-shadow:0 0 10px #68d796}.dot.bad{background:#e97777}.rightHud{position:absolute;right:10px;bottom:10px;display:flex;gap:7px;flex-wrap:wrap;max-width:55vw;justify-content:flex-end;pointer-events:auto}.hudBtn{border:1px solid #ffffff1c;background:#07121de8;border-radius:10px;padding:9px 10px;font-size:10px}.hudBtn.on{border-color:#e5bd696d;color:#f3d88e}.objective{position:absolute;left:10px;top:72px;max-width:380px}.objective b{color:#f1d179}.zone{position:absolute;right:10px;top:72px}.count{position:absolute;right:10px;top:112px}.controls{position:absolute;left:10px;bottom:10px;background:#061019bb;border:1px solid #ffffff14;border-radius:10px;padding:8px 10px;color:#9eb0bc;font-size:9px;line-height:1.8}.controls kbd{color:#fff;border:1px solid #ffffff22;background:#ffffff0a;border-radius:5px;padding:2px 4px}.prompt{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);opacity:0;transition:.13s;background:#061019e8;border:1px solid #ffffff1a;border-radius:10px;padding:9px 12px;font-size:11px}.prompt.show{opacity:1}.crosshair{position:absolute;left:50%;top:50%;width:17px;height:17px;transform:translate(-50%,-50%)}.crosshair:before,.crosshair:after{content:"";position:absolute;background:#ffffffaa}.crosshair:before{width:1px;height:17px;left:8px}.crosshair:after{height:1px;width:17px;top:8px}.crosshair.hot:before,.crosshair.hot:after{background:#f0cc77}.speech{position:absolute;transform:translate(-50%,-110%);background:#07121ee8;border:1px solid #ffffff18;border-radius:10px;padding:7px 9px;font-size:10px;max-width:220px;pointer-events:none}
+#panel,#chatPanel{position:fixed;z-index:45;top:0;right:0;height:100%;width:min(510px,96vw);background:#08121bf6;border-left:1px solid #ffffff18;box-shadow:-24px 0 80px #000c;transform:translateX(103%);transition:.24s;display:flex;flex-direction:column;pointer-events:auto}#panel.open,#chatPanel.open{transform:translateX(0)}.panelHead{display:flex;justify-content:space-between;align-items:center;padding:15px;border-bottom:1px solid #ffffff14}.panelHead h2{margin:0;font-size:17px}.iconBtn{width:34px;height:34px;border:1px solid #ffffff1a;background:#ffffff08;border-radius:9px}.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:7px;border-bottom:1px solid #ffffff12}.tab{border:0;background:transparent;padding:8px 3px;font-size:9px;color:#96a9b7;border-radius:8px}.tab.active{background:#ffffff0d;color:#fff}.panelBody{overflow:auto;padding:13px;flex:1}.page{display:none}.page.active{display:block}.ev{border:1px solid #ffffff12;background:#ffffff05;border-radius:12px;padding:11px;margin-bottom:8px}.ev h3{font-size:12px;margin:4px 0}.ev p{font-size:11px;line-height:1.7;color:#adbdc8;margin:4px 0}.tag{display:inline-block;font-size:8px;color:#e8c878;border:1px solid #e8c87844;border-radius:999px;padding:3px 6px}.suspectRow{display:flex;justify-content:space-between;gap:8px;align-items:center}.suspectRow button{font-size:9px;padding:6px 8px;border-radius:8px;border:1px solid #ffffff1b;background:#ffffff08}.timeline{border-right:2px solid #ffffff18;padding-right:12px}.timeItem{position:relative;margin:12px 0}.timeItem:before{content:"";position:absolute;right:-18px;top:4px;width:8px;height:8px;border-radius:50%;background:#5c6b75}.timeItem.found:before{background:#e5bd69}.timeItem b{font-size:10px;color:#f0cf87}.timeItem p{font-size:10px;color:#a8bac5;margin:3px 0}.notes{width:100%;height:230px;resize:vertical;border:1px solid #ffffff1c;background:#050a0f;color:#fff;border-radius:11px;padding:11px;line-height:1.7}.voteGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.voteBtn{border:1px solid #ffffff18;background:#ffffff06;border-radius:11px;padding:11px}.voteBtn.selected{border-color:#e5bd6977;background:#e5bd6915}.voteStatus{margin-top:10px;font-size:11px;color:#b5c4ce}
+.modalWrap{position:fixed;inset:0;z-index:70;background:#020507d9;display:flex;align-items:center;justify-content:center;padding:16px;pointer-events:auto}.modalWrap.hidden{display:none}.modal{width:min(720px,96vw);max-height:90vh;overflow:auto;background:#0a141e;border:1px solid #ffffff20;border-radius:17px;padding:17px;box-shadow:0 30px 100px #000}.modal h2{margin:5px 0 10px}.meta{color:#e4bd6b;font-size:9px;letter-spacing:1px}.modal p{color:#b5c4ce;line-height:1.8;font-size:12px}.modalActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.choice{width:100%;text-align:right;border:1px solid #ffffff17;background:#ffffff06;border-radius:10px;padding:10px;margin:5px 0}.choice:hover{border-color:#e5bd6955}.conversation{display:grid;gap:7px}.bubble{border-radius:11px;padding:9px 11px;line-height:1.7;font-size:11px;max-width:92%}.bubble.me{justify-self:end;background:#24435a}.bubble.them{justify-self:start;background:#ffffff0a;border:1px solid #ffffff11}.computer{background:#07120d;border:1px solid #78a88744;border-radius:13px;padding:14px;color:#c7e9cb;font:12px/1.8 Consolas,Tahoma;min-height:300px}.computer h3{font-family:Tahoma;margin-top:0;color:#fff}.line{padding:7px 0;border-bottom:1px solid #75a9821b}.scan{height:4px;background:#69d5ff;box-shadow:0 0 17px #69d5ff;margin:10px 0;animation:scan 1.2s linear infinite}@keyframes scan{0%{transform:translateY(0);opacity:.2}50%{opacity:1}100%{transform:translateY(90px);opacity:.2}}.wireBoard{display:grid;grid-template-columns:1fr 1fr;gap:14px;direction:ltr;background:#05090e;border:1px solid #ffffff16;border-radius:13px;padding:14px}.wireCol{display:grid;gap:9px}.wire{padding:12px;border:2px solid currentColor;background:#ffffff06;border-radius:10px;color:#fff}.wire[data-c=red]{color:#ef7373}.wire[data-c=yellow]{color:#e9d369}.wire[data-c=blue]{color:#75aaf0}.wire[data-c=green]{color:#76d392}.wire.sel{box-shadow:0 0 0 4px #ffffff22 inset}.wire.done{opacity:.4;pointer-events:none}.feeds{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.feed{aspect-ratio:16/9;background:linear-gradient(145deg,#14222a,#040607);border:1px solid #ffffff18;border-radius:10px;padding:9px;position:relative;overflow:hidden;font-size:9px;color:#a6b8c3}.rec{position:absolute;left:8px;top:8px;color:#ec6a6a}.sil{position:absolute;bottom:18%;width:18px;height:50px;background:#020304;border-radius:10px 10px 4px 4px;animation:walk 4s linear infinite}@keyframes walk{0%{left:-8%}45%{left:45%}65%{left:56%}100%{left:108%}}.appbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.appBtn{border:1px solid #ffffff18;background:#ffffff08;border-radius:10px;padding:8px 10px}.desktopApp{background:#07120d;border:1px solid #78a88744;border-radius:13px;padding:14px;color:#c7e9cb;min-height:300px}.desktopApp h3{margin:0 0 8px;color:#fff}.desktopList .line{padding:8px 0;border-bottom:1px solid #75a9821b}.pinPad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:230px;margin-top:10px}.pinPad button{padding:12px;border-radius:10px;border:1px solid #ffffff1a;background:#ffffff08}.screenVideo{aspect-ratio:16/9;background:radial-gradient(circle at 50% 25%,#2c3943,#050709 74%);border:1px solid #ffffff16;border-radius:14px;padding:12px;position:relative;overflow:hidden}.screenSil{position:absolute;bottom:14%;width:28px;height:72px;background:#020304;border-radius:14px 14px 6px 6px;animation:walk 7s linear infinite}.wireHint{font-size:10px;color:#9eb0bc}
+#ending{background:#000}.endScene{text-align:center;max-width:720px}.endScene h1{font-size:34px}.endScene p{color:#b8c6ce;line-height:1.8}.stars{font-size:28px;letter-spacing:7px;color:#e5bd69;text-shadow:0 0 18px #e5bd6966;margin:10px 0 2px}.endBadge{display:inline-block;margin:8px auto 12px;padding:7px 12px;border-radius:999px;border:1px solid #ffffff1c;background:#ffffff08;color:#d9ebf7;font-size:11px}.jail{height:260px;position:relative;background:radial-gradient(circle at 50% 35%,#28333d,#080a0c 72%);border:14px solid #2c3236;border-radius:9px;overflow:hidden;margin:14px 0}.prisoner{position:absolute;left:50%;bottom:33px;transform:translateX(-50%) rotate(0deg);width:72px;height:145px;border-radius:34px 34px 12px 12px;background:#25292c;animation:prison 2.8s ease-in-out infinite}@keyframes prison{50%{transform:translateX(-50%) rotate(-3deg)}}.bars{position:absolute;inset:0;display:flex;justify-content:space-evenly}.bars i{display:block;width:13px;background:#4b5257;box-shadow:0 0 8px #000}.doorClose{position:absolute;right:-45%;top:0;width:45%;height:100%;background:#181d21aa;border-left:8px solid #555;animation:door 2.2s .4s forwards}@keyframes door{to{right:0}}
+#mobile{display:none;position:fixed;inset:0;z-index:25;pointer-events:none;direction:ltr}.touch #mobile{display:block}.joy{position:absolute;left:14px;bottom:18px;width:132px;height:132px;border-radius:50%;background:#07111bbd;border:2px solid #ffffff24;pointer-events:auto;touch-action:none}.stick{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#ffffff17;border:2px solid #ffffff32}.mBtns{position:absolute;right:12px;bottom:20px;display:grid;grid-template-columns:repeat(2,61px);gap:8px;pointer-events:auto;direction:rtl}.mBtn{width:61px;height:61px;border-radius:50%;border:1px solid #ffffff26;background:#07121ee8;font-size:10px}.mBtn.on{border-color:#e5bd6977;color:#f3d68b}.touch .controls{display:none}.touch .rightHud{display:none}.touch .objective{max-width:60vw;font-size:9px}.touch .zone{font-size:9px}.touch .count{font-size:9px}.touch .casechip span{display:none}
+@media(max-width:650px){.grid2{grid-template-columns:1fr}.card h1{font-size:27px}.tabs{grid-template-columns:repeat(3,1fr)}.feeds{grid-template-columns:1fr}.voteGrid{grid-template-columns:1fr}.top{gap:5px}.chip{padding:7px 8px}.casechip b{font-size:10px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 </head>
 <body>
-  <div class="hearts" id="hearts"></div>
+<canvas id="game"></canvas>
+<div id="intro" class="overlay"><div class="card">
+  <div class="eyebrow">CASE 307 • تحقيق جنائي تعاوني</div><h1>قصر الروان — آخر ليلة</h1>
+  <p>أنت المحقق <b>سيف</b>. تصل بالسيارة إلى قصر عائلة الروان بعد بلاغ عن مقتل رجل الأعمال <b>فيصل الروان</b> داخل مكتبه. الجثة ما زالت في مكانها، أفراد العائلة والطاقم ينتظرونك، ونظام الكاميرات متوقف.</p>
+  <div class="brief"><b>البلاغ ١١:٠٧ مساءً:</b> الضحية جالس خلف مكتبه مع إصابة نافذة وآثار دم. لا يوجد كسر في الأبواب. وقت الوفاة المرجح بين ١٠:٤٠ و١٠:٥٠ مساءً. مهمتك: افحص المكان، ارفع البصمات، استجوب الموجودين، أصلح الكاميرات، ثم حدّد القاتل الصحيح اعتمادًا على الأدلة فقط.</div>
+  <div class="ev"><span class="tag">تعريف القضية</span><h3>ما الذي يجب عليك فعله؟</h3><p>هذه لعبة تحقيق قصصية. ستبدأ من خارج القصر، تدخل المكان، تجمع الأدلة، تتكلم مع كل شخص، تسجّل ملاحظاتك في ملف القضية، ثم تختار من هو القاتل. لا تعتمد على الحدس فقط — اربط الأقوال مع البصمات والكاميرات والأجهزة والوقت.</p><p><b>شروط الفوز:</b> تتوصل إلى القاتل الحقيقي في صفحة <b>الاتهام</b>. إذا كنتما شخصين يمكن لكلاكما التصويت، ثم تظهر النتيجة النهائية ومشهد الإنهاء إذا كان الاتهام صحيحًا.</p></div>
+  <div class="ev"><span class="tag">الموجودون داخل القضية</span><h3>المشتبهون والشخصيات الرئيسية</h3><div class="grid2"><div class="ev"><h3>نورة الروان</h3><p>زوجة الضحية. كانت في جناحها وقت متأخر من الليل وتقول إنها لم تدخل المكتب أثناء الجريمة.</p></div><div class="ev"><h3>ماجد الروان</h3><p>ابن الضحية. طالب جامعي، لديه غرفة خاصة، ويقول إنه دخل على والده قبل الجريمة ليقدم له القهوة.</p></div><div class="ev"><h3>سامر حداد</h3><p>طباخ العائلة. كان يتحرك بين المطبخ وغرفة الطعام، وأدوات المطبخ مرتبطة به بحكم عمله.</p></div><div class="ev"><h3>هدى سالم</h3><p>مدبرة المنزل. هي أول من عثرت على الجثة وأبلغت الشرطة، وتعرف تفاصيل حركة البيت والتنظيف.</p></div><div class="ev"><h3>خالد العتيبي</h3><p>شريك أعمال فيصل. كانت بينه وبين الضحية علاقة عمل فيها ضغط وخلافات حول مشروع مشترك.</p></div><div class="ev"><h3>أنت وشريكك</h3><p>محققان مكلفان بإغلاق القضية. استجوبا الجميع جيدًا وحددا القاتل النهائي بعد مراجعة كل الأدلة.</p></div></div></div>
+  <div class="grid2"><div class="field"><label>اسم المحقق</label><input id="playerName" value="سيف" maxlength="20"></div><div class="field"><label>الشخصية</label><div class="gender"><button data-g="boy" class="active">👨 محقق</button><button data-g="girl">👩 محققة</button></div></div></div>
+  <div class="actions"><button id="singleBtn" class="primary">فهمت القضية — ابدأ منفردًا</button><button id="createBtn" class="secondary">فهمت القضية — أنشئ غرفة لشخصين</button></div>
+  <div class="roomjoin"><input id="roomInput" placeholder="رمز الغرفة"><button id="joinBtn" class="secondary">دخول الغرفة</button></div>
+  <p style="font-size:10px">اللعب الجماعي يستخدم Firebase الذي جهزته سابقًا. لو السحابة ما اتصلت، اللعب الفردي يشتغل بدونها. قبل البدء تذكّر: هدفك النهائي هو معرفة القاتل الحقيقي من خلال الأدلة والاستجواب.</p>
+</div></div>
 
-  <main class="page">
-    <div class="hero">
-      <div class="glass">
-        <div class="badge">قصة حب خاصة جدًا ✨</div>
-        <h1><span class="names">سيف ❤️ يوري</span></h1>
-        <p class="subtitle">
-          هذا الموقع مو مجرد صفحة… هذا مكان صغير فيه كلام من قلبي لك يا يوري.
-          كل حرف هنا يقول لك إنك أجمل شيء صار في حياتي.
-        </p>
-        <div class="date-box" id="todayDate">اليوم الجميل</div>
-        <div class="buttons">
-          <button class="primary" onclick="showSecret()">افتحي رسالة سيف لك ❤️</button>
-          <a class="btn secondary" href="#messages">اقرئي الرسائل</a>
-        </div>
-      </div>
-    </div>
+<div id="hud" class="hidden"><div class="top"><div class="chip casechip"><b>القضية 307 — مقتل فيصل الروان</b><span>قصر عائلي • فحص جنائي • استجواب</span></div><div class="chip status"><span id="cloudDot" class="dot"></span><span id="cloudText">محلي</span><span id="roomHud"></span></div></div>
+<div class="chip objective"><b>الهدف:</b> <span id="objective">قد سيارة التحقيق إلى القصر ثم انزل عند البوابة.</span></div><div class="chip zone">المكان: <b id="zone">شارع حي الروان</b></div><div class="chip count">الأدلة: <b id="evCount">0 / 20</b></div><div id="crosshair" class="crosshair"></div><div id="prompt" class="prompt"></div>
+<div class="controls"><kbd>W/S</kbd> أمام/خلف • <kbd>A/D</kbd> يمين/يسار • <kbd>Shift</kbd> جري • <kbd>Space</kbd> قفز<br><kbd>E</kbd> تفاعل • <kbd>F</kbd> كشاف • <kbd>Q</kbd> بصمات • <kbd>Tab</kbd> ملف القضية • <kbd>C</kbd> شات</div>
+<div class="rightHud"><button id="ammoHud" class="hudBtn">🔫 —</button><button id="flashBtn" class="hudBtn">🔦 الكشاف</button><button id="scanBtn" class="hudBtn">🖐️ البصمات</button><button id="caseBtn" class="hudBtn">📁 ملف القضية</button><button id="chatBtn" class="hudBtn">💬 الشات</button></div></div>
 
-    <section id="messages">
-      <h2 class="section-title">رسائل مني لك يا يوري</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>إلى يوري</h3>
-          <p>
-            يا أجمل قلب عرفته، وجودك بحياتي يخلّي كل شيء أخف وأحلى.
-            ابتسامتك لحالها تكفيني عن ألف يوم عادي.
-          </p>
-        </article>
+<div id="mobile"><div id="joy" class="joy"><div id="stick" class="stick"></div></div><div class="mBtns"><button id="mInteract" class="mBtn">تفاعل</button><button id="mFlash" class="mBtn">🔦</button><button id="mScan" class="mBtn">بصمات</button><button id="mJump" class="mBtn">قفز</button><button id="mCase" class="mBtn">ملف</button><button id="mRun" class="mBtn">جري</button><button id="mShoot" class="mBtn">إطلاق</button></div></div>
 
-        <article class="card">
-          <h3>أحبك</h3>
-          <p>
-            أحبك بطريقة ما أقدر أشرحها بسهولة، بس أقدر أقول إنك راحتي،
-            وفرحتي، وأقرب شخص لقلبي.
-          </p>
-        </article>
+<aside id="panel"><div class="panelHead"><h2>ملف القضية 307</h2><button id="panelClose" class="iconBtn">×</button></div><div class="tabs"><button class="tab active" data-p="brief">القضية</button><button class="tab" data-p="evidence">الأدلة</button><button class="tab" data-p="suspects">المشتبهون</button><button class="tab" data-p="timeline">الزمن</button><button class="tab" data-p="notes">السجل</button><button class="tab" data-p="verdict">الاتهام</button></div><div class="panelBody">
+<section id="p-brief" class="page active"><div class="ev"><span class="tag">المعاينة الأولية</span><h3>مقتل فيصل الروان، 58 عامًا</h3><p>عُثر عليه جالسًا خلف مكتبه. إصابة نافذة واحدة في أعلى الجذع، واتجاهها يوحي بأن الجاني اقترب من الخلف/الجانب أثناء انشغال الضحية باللابتوب. لا توجد علامة اقتحام على الباب الرئيسي.</p></div><div id="progress" class="ev"><h3>إعادة بناء القضية</h3><p>ابدأ من المكتب، ثم الغرف والكراج والبدروم. كل دليل يُضاف هنا تلقائيًا.</p></div></section>
+<section id="p-evidence" class="page"><div id="evidenceList"></div></section>
+<section id="p-suspects" class="page"><div id="suspectList"></div></section>
+<section id="p-timeline" class="page"><div id="timelineList" class="timeline"></div></section>
+<section id="p-notes" class="page"><div class="ev"><span class="tag">سجل المحقق</span><h3>ملاحظاتك وتفاصيل القضية</h3><p>اكتب النظريات والتناقضات. في الغرفة المشتركة يتزامن السجل مع شريكك.</p></div><textarea id="notes" class="notes" placeholder="مثال: خالد قال إنه غادر ٩:٥٠ مساءً لكن تسجيل الكراج يثبت وجود شخص خرج من سيارة فيصل بعد ذلك..."></textarea><div class="actions"><span id="noteState" style="font-size:10px;color:#9eb0bc">محفوظ محليًا</span><button id="clearNotes" class="secondary">مسح</button></div></section>
+<section id="p-verdict" class="page"><div class="ev"><span class="tag">القرار النهائي</span><h3>من قتل فيصل الروان؟</h3><p>اختر شخصًا بعد ربط الأدلة. إذا كنتم اثنين، تُقارن أصواتكما. لو اختلفتما سيظهر من أصاب ومن أخطأ.</p></div><div id="voteGrid" class="voteGrid"></div><div class="actions"><button id="submitVote" class="primary">تثبيت الاتهام</button></div><div id="voteStatus" class="voteStatus"></div></section>
+</div></aside>
 
-        <article class="card">
-          <h3>وعد مني</h3>
-          <p>
-            أوعدك أكون لك سند، أسمعك، أهتم فيك، وأخليك دايمًا تحسين إنك
-            أغلى إنسانة عندي.
-          </p>
-        </article>
+<aside id="chatPanel"><div class="panelHead"><h2>محادثة المحققين</h2><button id="chatClose" class="iconBtn">×</button></div><div id="chatMsgs" class="panelBody"></div><div style="display:flex;gap:7px;padding:10px;border-top:1px solid #ffffff14"><input id="chatInput" style="flex:1;background:#050b11;border:1px solid #ffffff1a;color:#fff;border-radius:9px;padding:9px" placeholder="اكتب لشريكك"><button id="chatSend" class="primary">إرسال</button></div></aside>
 
-        <article class="card">
-          <h3>مكانك بقلبي</h3>
-          <p>
-            يا يوري، لك مكان ما يشبه أحد، وجودك يخلّي كل شيء حولي أجمل،
-            وكل لحظة معك تصير ذكرى ما تننسي.
-          </p>
-        </article>
-      </div>
-    </section>
+<div id="dialogue" class="modalWrap hidden"><div class="modal"><div id="dlgMeta" class="meta"></div><h2 id="dlgName"></h2><div id="dlgConversation" class="conversation"></div><div id="dlgChoices"></div><div class="modalActions"><button id="dlgClose" class="secondary">إنهاء الحديث</button></div></div></div>
+<div id="inspect" class="modalWrap hidden"><div class="modal"><div id="inspectMeta" class="meta"></div><h2 id="inspectTitle"></h2><p id="inspectText"></p><div id="inspectExtra" class="ev"></div><div class="modalActions"><button id="inspectClose" class="primary">تسجيل وإغلاق</button></div></div></div>
+<div id="forensic" class="modalWrap hidden"><div class="modal"><div class="meta">جهاز رفع البصمات المحمول</div><h2 id="forensicTitle">فحص السطح</h2><p id="forensicText"></p><div id="forensicAnim"></div><div class="modalActions"><button id="forensicDo" class="primary">بدء المسح</button><button id="forensicClose" class="secondary">إغلاق</button></div></div></div>
+<div id="computer" class="modalWrap hidden"><div class="modal"><div id="computerMeta" class="meta">جهاز إلكتروني</div><h2 id="computerTitle"></h2><div id="computerScreen" class="computer"></div><div class="modalActions"><button id="computerSave" class="primary">حفظ كدليل</button><button id="computerClose" class="secondary">إغلاق</button></div></div></div>
+<div id="cctv" class="modalWrap hidden"><div class="modal"><div class="meta">غرفة كاميرات القصر</div><h2>استعادة التسجيلات</h2><p id="cctvHelp">وحدة التوزيع مفصولة. صِل الأحمر بالأحمر، الأصفر بالأصفر، الأزرق بالأزرق، والأخضر بالأخضر.</p><div id="wireBoard" class="wireBoard"></div><div id="feeds" class="feeds hidden"></div><div class="modalActions"><button id="cctvClose" class="secondary">إغلاق</button></div></div></div>
+<div id="cctvPlayback" class="modalWrap hidden"><div class="modal"><div class="meta" id="playMeta">غرفة الكاميرات</div><h2 id="playTitle">تشغيل التسجيل</h2><div id="playScreen" class="screenVideo"></div><div id="playText" class="computer" style="min-height:auto;margin-top:10px"></div><div class="modalActions"><button id="playSave" class="primary">حفظ المشهد كدليل</button><button id="playClose" class="secondary">إغلاق</button></div></div></div><div id="ending" class="overlay hidden"><div class="endScene"><div class="eyebrow">CASE 307 — CLOSED</div><div id="endingBadge" class="endBadge">القرار النهائي</div><div id="endingStars" class="stars">★ ★ ★</div><h1 id="endingTitle">تم حل القضية</h1><p id="endingText"></p><div class="jail"><div class="prisoner"></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="doorClose"></div></div><p id="endingFoot">ينتهي المشهد بإغلاق باب الزنزانة وتسجيل القضية في الأرشيف.</p><button id="endingClose" class="primary">العودة إلى ملف القضية</button></div></div>
+<div id="toast" style="position:fixed;z-index:100;left:50%;bottom:90px;transform:translateX(-50%) translateY(12px);opacity:0;transition:.2s;background:#07121eea;border:1px solid #ffffff1c;border-radius:10px;padding:9px 12px;font-size:11px;pointer-events:none"></div>
+<audio id="remoteAudio" autoplay style="display:none"></audio>
 
-    <section>
-      <h2 class="section-title">أشياء أحبها فيك</h2>
-      <div class="timeline">
-        <div class="moment">
-          <div class="circle">1</div>
-          <div>
-            <h3>قلبك</h3>
-            <p>قلبك حنون، وكلامك يطمن، ووجودك يحسسني إن الدنيا بخير.</p>
-          </div>
-        </div>
-        <div class="moment">
-          <div class="circle">2</div>
-          <div>
-            <h3>ضحكتك</h3>
-            <p>ضحكتك عندي مو شيء عادي، ضحكتك تقدر تغيّر يومي كله.</p>
-          </div>
-        </div>
-        <div class="moment">
-          <div class="circle">3</div>
-          <div>
-            <h3>وجودك</h3>
-            <p>معك أحس كل لحظة لها معنى، وكل كلام بسيط يصير ذكرى حلوة.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+<script type="module">
+import * as THREE from 'three';
+import {PointerLockControls} from 'three/addons/controls/PointerLockControls.js';
 
-$1
-    <section>
-      <h2 class="section-title">لحظة أحبها لك</h2>
-      <div class="video-wrap">
-        <div class="video-frame">
-          <video id="loveVideo" controls preload="metadata" playsinline>
-            <source src="videoplayback.mp4" type="video/mp4" />
-            متصفحك لا يدعم تشغيل الفيديو.
-          </video>
-        </div>
-      </div>
-    </section>
+const $=id=>document.getElementById(id), canvas=$('game');
+const touchMode=('ontouchstart'in window)||navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;if(touchMode)document.body.classList.add('touch');
+let selectedGender='boy',playerName='سيف',gameStarted=false,cloudMode=false,roomCode='',uid='',db=null,auth=null,firebaseApp=null,remoteAvatar=null,remoteState=null,remoteUid=null,onlinePlayers=1;
+let selected=null,scannerMode=false,flashOn=false,inCar=true,carSeat='driver',currentLevel='شارع حي الروان',greeted=false,selectedVote='';
+const collected=new Set(),witnessMemory=new Set();let evidenceTotal=24;
 
-    <section class="secret">
-      <h2 class="section-title" style="margin-top:0;">رسالة خاصة</h2>
-      <p class="subtitle" style="margin-bottom:20px;">
-        اضغطي الزر وبتطلع لك رسالة من سيف.
-      </p>
-      <button class="primary" onclick="showSecret()">افتحيها يا يوري 💌</button>
-      <div class="secret-message" id="secretMessage">
-        يوري، أحبك أكثر مما تتخيلين. أنتِ مو بس حبيبتي، أنتِ أجمل صدفة،
-        وأحن قلب، وأغلى شخص عندي. من سيف لك: وجودك يكفيني عن العالم كله ❤️
-      </div>
-    </section>
+function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;e.style.transform='translateX(-50%) translateY(0)';clearTimeout(toast._t);toast._t=setTimeout(()=>{e.style.opacity=0;e.style.transform='translateX(-50%) translateY(12px)'},2400)}
+function isTyping(){return ['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)}
+function randomCode(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s}
+function fmtTime(ts){if(!ts)return'';try{return new Date(ts).toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})}catch{return''}}
 
-    <footer>
-      من سيف إلى يوري ❤️<br />
-      كل مرة تفتحين هذا المكان، تذكري إن فيه شخص يحبك من قلبه.
-    </footer>
-  </main>
+// ---------- THREE SETUP ----------
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x2b3950);scene.fog=new THREE.FogExp2(0x314055,.0042);
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.06,450);camera.position.set(0,1.65,166);camera.rotation.order='YXZ';scene.add(camera);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+const controls=new PointerLockControls(camera,document.body);
+const hemi=new THREE.HemisphereLight(0xd8ecf7,0x2a3328,1.2);scene.add(hemi);const sun=new THREE.DirectionalLight(0xffd0a2,1.4);sun.position.set(-12,18,24);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-90;sun.shadow.camera.right=90;sun.shadow.camera.top=90;sun.shadow.camera.bottom=-90;scene.add(sun);
 
-  <script>
-    $1
+function mat(c,r=.72,m=.03){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m})}
+function phys(c,r=.25,m=.2){return new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,clearcoat:1,clearcoatRoughness:.08})}
+function tex(draw,s=512){const c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');draw(x,s);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t}
+const marbleT=tex((x,s)=>{x.fillStyle='#d9d4ca';x.fillRect(0,0,s,s);for(let i=0;i<45;i++){x.strokeStyle=`rgba(70,75,78,${.06+Math.random()*.16})`;x.lineWidth=1+Math.random()*3;x.beginPath();let y=Math.random()*s;x.moveTo(0,y);for(let k=0;k<s;k+=20){y+=Math.random()*14-7;x.lineTo(k,y)}x.stroke()}},1024);marbleT.repeat.set(7,7);
+const woodT=tex((x,s)=>{x.fillStyle='#5a351f';x.fillRect(0,0,s,s);for(let i=0;i<120;i++){let y=Math.random()*s;x.strokeStyle='rgba(110,65,35,.26)';x.beginPath();x.moveTo(0,y);for(let k=0;k<s;k+=18)x.lineTo(k,y+Math.sin(k*.04+i)*3);x.stroke()}},768);woodT.repeat.set(7,7);
+const plasterT=tex((x,s)=>{x.fillStyle='#e5e1d8';x.fillRect(0,0,s,s);for(let i=0;i<7000;i++){const v=190+Math.random()*30;x.fillStyle=`rgba(${v},${v},${v},.035)`;x.fillRect(Math.random()*s,Math.random()*s,1,1)}},512);plasterT.repeat.set(5,4);
+const marble=new THREE.MeshStandardMaterial({map:marbleT,roughness:.32,bumpMap:marbleT,bumpScale:.018});const wood=new THREE.MeshStandardMaterial({map:woodT,roughness:.55,bumpMap:woodT,bumpScale:.025});const wall=new THREE.MeshStandardMaterial({map:plasterT,roughness:.92});const darkWood=new THREE.MeshStandardMaterial({map:woodT,color:0x65412d,roughness:.55});const black=phys(0x1a1d20,.25,.68);const metal=phys(0x72787c,.25,.78);const brass=phys(0x9b7940,.24,.72);const fabric=mat(0x303943,.95);const glass=new THREE.MeshPhysicalMaterial({color:0x9cc6d8,roughness:.05,transparent:true,opacity:.34,transmission:.55,thickness:.08});const grass=mat(0x28482d,1);const stone=mat(0x5b6265,.5,.08);const blood=mat(0x5e090b,.42,.02);
+const colliders=[],interactables=[];const areas=[{x1:-80,x2:80,z1:-62,z2:190},{x1:-143,x2:-97,z1:-24,z2:24},{x1:97,x2:143,z1:-24,z2:24}];const doorPassages=[{x1:-7.6,x2:-4.8,z1:-4.1,z2:4.1},{x1:-7.6,x2:-4.8,z1:9.2,z2:16.8},{x1:-7.6,x2:-4.8,z1:-16.8,z2:-9.2},{x1:4.8,x2:7.6,z1:-4.1,z2:4.1},{x1:4.8,x2:7.6,z1:9.2,z2:16.8},{x1:4.8,x2:7.6,z1:-16.8,z2:-9.2},{x1:-3.2,x2:3.2,z1:18.4,z2:22.2}];
+function addCol(x,z,w,d){colliders.push({x1:x-w/2,x2:x+w/2,z1:z-d/2,z2:z+d/2})}function box(n,s,p,ma,opt={}){const q=new THREE.Mesh(new THREE.BoxGeometry(...s),ma);q.name=n;q.position.set(...p);q.castShadow=opt.cast!==false;q.receiveShadow=opt.receive!==false;scene.add(q);if(opt.col)addCol(p[0],p[2],s[0],s[2]);return q}function cyl(n,r,h,p,ma,rot=[0,0,0]){const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,28),ma);q.name=n;q.position.set(...p);q.rotation.set(...rot);q.castShadow=true;q.receiveShadow=true;scene.add(q);return q}
+function wallX(n,cx,cz,w,h=4.7){return box(n,[w,h,.22],[cx,h/2,cz],wall,{cast:false,col:true})}function wallZ(n,cx,cz,d,h=4.7){return box(n,[.22,h,d],[cx,h/2,cz],wall,{cast:false,col:true})}function gapX(n,x1,x2,z,gc,gw=2.2,h=4.7){let a=gc-gw/2,b=gc+gw/2;if(a>x1)wallX(n+'a',(x1+a)/2,z,a-x1,h);if(b<x2)wallX(n+'b',(b+x2)/2,z,x2-b,h)}function gapZ(n,x,z1,z2,gc,gw=2.2,h=4.7){let a=gc-gw/2,b=gc+gw/2;if(a>z1)wallZ(n+'a',x,(z1+a)/2,a-z1,h);if(b<z2)wallZ(n+'b',x,(b+z2)/2,z2-b,h)}
+function solid(n,s,p,ma){return box(n,s,p,ma,{col:true})}function blocked(x,z){const r=.29;if(!areas.some(a=>x>a.x1+r&&x<a.x2-r&&z>a.z1+r&&z<a.z2-r))return true;if(doorPassages.some(d=>x>d.x1&&x<d.x2&&z>d.z1&&z<d.z2))return false;for(const c of colliders)if(x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r)return true;return false}
+function roomLight(x,z,y=4.25,int=48){const l=new THREE.PointLight(0xffd7a5,int,14,2);l.position.set(x,y,z);scene.add(l);cyl('fixture',.2,.06,[x,y+.1,z],brass,[Math.PI/2,0,0])}
+function sign(text,p,rot=0,w=2.3){const c=document.createElement('canvas');c.width=1024;c.height=220;const x=c.getContext('2d');x.fillStyle='#171513';x.fillRect(0,0,c.width,c.height);x.strokeStyle='#b89358';x.lineWidth=8;x.strokeRect(8,8,c.width-16,c.height-16);x.fillStyle='#f0dfbf';x.textAlign='center';x.textBaseline='middle';x.font='bold 70px Tahoma';x.fillText(text,512,110);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w*.215),new THREE.MeshBasicMaterial({map:t,transparent:false}));m.position.set(...p);m.rotation.y=rot;scene.add(m);return m}function beacon(x,z,color=0xe0b868,h=1.6){const ring=new THREE.Mesh(new THREE.TorusGeometry(.62,.06,10,28),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.55}));ring.rotation.x=Math.PI/2;ring.position.set(x,.04,z);scene.add(ring);const col=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,h,12),new THREE.MeshStandardMaterial({color,transparent:true,opacity:.75,emissive:color,emissiveIntensity:.35}));col.position.set(x,h/2,z);scene.add(col);return {ring,col}}function guideStrip(x,z,w,d,color=0xd0aa59){box('guide',[w,.03,d],[x,.05,z],mat(color,.95),{cast:false})}function makePortal(name,label,pos,size,to,msg,color=0x4ec6ff){const mesh=new THREE.Mesh(new THREE.BoxGeometry(...size),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.14}));mesh.name=name;mesh.position.set(...pos);scene.add(mesh);mesh.userData.interactive={id:name,label,action:'portal',to,msg};interactables.push(mesh);return mesh}function summonNPC(id,x=-20,z=152){const n=npcs[id];if(!n)return;n.position.set(x,0,z);n.userData.forcedAt={x,z};toast('تم استدعاء '+npcDefs[id].name+' إلى كوخ التحقيق')}
+function rug(x,z,w,d,c=0x674333){box('rug',[w,.025,d],[x,.03,z],mat(c,.98),{cast:false})}function table(x,z,w=2.3,d=1,h=.82){box('top',[w,.13,d],[x,h,z],darkWood,{col:true});for(const sx of [-w*.42,w*.42])for(const sz of [-d*.36,d*.36])box('leg',[.12,h,.12],[x+sx,h/2,z+sz],darkWood)}function sofa(x,z,rot=0,c=0x37414a){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);const ma=mat(c,.9);let a=new THREE.Mesh(new THREE.BoxGeometry(2.7,.48,1),ma);a.position.y=.38;g.add(a);let b=new THREE.Mesh(new THREE.BoxGeometry(2.7,.9,.25),ma);b.position.set(0,.86,.38);g.add(b);addCol(x,z,2.9,1.2)}function bed(x,z,rot=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);let f=new THREE.Mesh(new THREE.BoxGeometry(2.4,.34,3.4),darkWood);f.position.y=.34;g.add(f);let m=new THREE.Mesh(new THREE.BoxGeometry(2.2,.3,3.05),mat(0xe4dfd4,.95));m.position.y=.66;g.add(m);let h=new THREE.Mesh(new THREE.BoxGeometry(2.45,1.3,.22),fabric);h.position.set(0,1.06,1.58);g.add(h);for(const px of [-.55,.55]){let p=new THREE.Mesh(new THREE.BoxGeometry(.75,.18,.62),mat(0xf3eee5,.95));p.position.set(px,.92,1.1);g.add(p)}addCol(x,z,2.7,3.7)}function wardrobe(x,z,w=3,h=2.7){solid('wardrobe',[w,h,.72],[x,h/2,z],darkWood);for(const dx of [-w*.23,w*.23])box('handle',[.04,.3,.04],[x+dx,1.35,z+.39],brass)}function desk(x,z,rot=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);const t=new THREE.Mesh(new THREE.BoxGeometry(3,.16,1.35),darkWood);t.position.y=.86;g.add(t);for(const sx of [-1.25,1.25])for(const sz of [-.48,.48]){const l=new THREE.Mesh(new THREE.BoxGeometry(.13,.82,.13),darkWood);l.position.set(sx,.42,sz);g.add(l)}addCol(x,z,3.2,1.55);return g}function bookcase(x,z,w=2.4,h=2.7){solid('bookcase',[w,h,.45],[x,h/2,z],darkWood);for(let y=.45;y<h-.2;y+=.48)box('shelf',[w-.15,.05,.49],[x,y,z],darkWood);for(let i=0;i<30;i++){const bw=.08+Math.random()*.1,bh=.28+Math.random()*.25;box('book',[bw,bh,.3],[x-w*.42+Math.random()*w*.84,.23+Math.floor(Math.random()*5)*.48,z-.13],mat([0x743e35,0x3c566c,0x4b613e,0x735e39][i%4],.86),{cast:false})}}
+function plant(x,z){cyl('pot',.25,.38,[x,.19,z],mat(0x7a5036,.75));for(let i=0;i<7;i++){const q=new THREE.Mesh(new THREE.CapsuleGeometry(.05,.5,5,8),mat(0x356b3e,.9));q.position.set(x+(Math.random()-.5)*.22,.72,z+(Math.random()-.5)*.22);q.rotation.z=(Math.random()-.5)*.7;scene.add(q)}}function lamp(x,z,h=2.4){cyl('lp',.04,h,[x,h/2,z],black);const q=new THREE.PointLight(0xffd19a,18,9,2);q.position.set(x,h,z);scene.add(q);const gl=new THREE.Mesh(new THREE.SphereGeometry(.13,14,10),mat(0xffdfad,.25));gl.position.copy(q.position);scene.add(gl)}
 
-    const loveVideo = document.getElementById("loveVideo");
-    if (loveVideo) {
-      loveVideo.addEventListener("loadedmetadata", () => {
-        loveVideo.currentTime = 118;
-      });
+// ---------- ROAD / MANSION EXTERIOR ----------
+box('road',[18,.1,140],[0,-.04,120],mat(0x20252a,.75),{cast:false});box('walkL',[4,.12,140],[-11,.01,120],stone,{cast:false});box('walkR',[4,.12,140],[11,.01,120],stone,{cast:false});for(let z=58;z<188;z+=11)box('mark',[.18,.03,4],[0,.03,z],mat(0xe5dba9,.55),{cast:false});for(let z=65;z<185;z+=18){lamp(-13.2,z);lamp(13.2,z+7)}
+box('property',[126,.14,114],[0,-.08,0],grass,{cast:false});box('drive',[8,.08,48],[0,.01,39],stone,{cast:false});for(const x of [-62,62])wallZ('sideFence',x,0,114,2.1);wallX('backFence',0,-57,124,2.1);gapX('frontFence',-62,62,57,0,10,2.1);for(const p of [[-50,45],[49,46],[-54,-35],[54,-39],[-43,8],[45,5],[-35,-48],[35,-49]])plant(...p);
+// Main architectural mass with multiple wings, columns, balcony, roof and arched windows.
+box('mansionFloor',[56,.18,42],[0,.02,-.5],marble,{cast:false});wallX('north',0,-21.5,56);gapX('south',-28,28,20.5,0,4.5);wallZ('west',-28,-.5,42);wallZ('east',28,-.5,42);
+const facade=mat(0xe6e1d7,.78);for(const x of [-5.2,-3.6,3.6,5.2]){cyl('col',.34,4.15,[x,2.08,20.25],facade);cyl('base',.47,.18,[x,.1,20.25],facade)}box('portico',[12.2,.38,2.4],[0,4.38,20.25],facade);box('balcony',[14.5,.22,2.5],[0,3.35,21.25],marble,{cast:false});for(let x=-6.2;x<=6.2;x+=.85)cyl('bal',.045,.78,[x,3.8,22.2],facade);box('rail',[13.2,.1,.12],[0,4.2,22.2],facade,{cast:false});
+function archWindow(x,y,z,w=2.1,h=2.4){const fr=facade;box('win',[w,h*.68,.05],[x,y-.15,z],glass,{cast:false});cyl('arch',w*.5,.07,[x,y+h*.28,z+.02],fr,[Math.PI/2,0,0]);box('wl',[.1,h*.8,.12],[x-w/2,y,z],fr,{cast:false});box('wr',[.1,h*.8,.12],[x+w/2,y,z],fr,{cast:false})}for(const x of [-23,-17,-11,11,17,23])archWindow(x,2.4,20.55);box('cornice',[56,.3,.48],[0,4.65,20.35],facade,{cast:false});for(const x of [-24,-12,0,12,24])box('pilaster',[.42,4.5,.42],[x,2.25,20.34],facade,{cast:false});
+// Visual upper facade + roof.
+box('upperVisual',[50,3.4,35],[0,6.35,-1],facade,{cast:true});for(const x of [-20,-13,-6,6,13,20])archWindow(x,6.2,16.55,1.8,2.1);const roofMa=mat(0x3e3430,.72,.08);const roof=new THREE.Mesh(new THREE.ConeGeometry(37,4.5,4),roofMa);roof.position.set(0,10,-1);roof.rotation.y=Math.PI/4;roof.scale.z=.75;roof.castShadow=true;scene.add(roof);
+for(let i=0;i<5;i++)box('step',[11-i*.8,.14,1],[0,.07+i*.12,21.5+i*.55],marble,{cast:false});
+// Garage
+box('garageFloor',[18,.14,19],[39,.01,2],stone,{cast:false});wallX('garageBack',39,-7.5,18,4.2);wallZ('garageSideL',30,2,19,4.2);wallZ('garageSideR',48,2,19,4.2);box('garageRoof',[19,.28,20],[39,4.35,2],roofMa);sign('كراج العائلة',[39,3.65,11.45],0,2.6);sign('سيارة فيصل',[34,1.8,10.8],0,1.4);sign('سيارة ماجد',[44,1.8,10.8],0,1.4);
 
-      loveVideo.addEventListener("play", () => {
-        if (!loveVideo.dataset.startedFromTime) {
-          loveVideo.currentTime = 118;
-          loveVideo.dataset.startedFromTime = "true";
-        }
-      });
-    }
+// ---------- INTERIOR LAYOUT ----------
+// central corridor cross; doors are gaps.
+gapZ('foyerL',-6,-21.5,20.5,13,7.2);gapZ('foyerL2',-6,-21.5,20.5,0,7.2);gapZ('foyerL3',-6,-21.5,20.5,-13,7.2);gapZ('foyerR',6,-21.5,20.5,13,7.2);gapZ('foyerR2',6,-21.5,20.5,0,7.2);gapZ('foyerR3',6,-21.5,20.5,-13,7.2);gapX('midLeft',-28,-6,7.2,-17,5.4);gapX('midRight',6,28,7.2,17,5.4);gapX('rearLeft',-28,-6,-6.5,-17,5.4);gapX('rearRight',6,28,-6.5,17,5.4);guideStrip(-8.5,0,5.4,.35,0xd7b35d);guideStrip(-11.8,0,3.5,.35,0xd7b35d);guideStrip(0,-8.5,.35,5.5,0x8ec0e8);guideStrip(8.5,-13,5.4,.35,0xd7b35d);guideStrip(-8.5,13,5.4,.35,0xaa884f);guideStrip(8.5,13,5.4,.35,0xaa884f);beacon(-17,0,0xe1b768,1.85);beacon(17,-13,0xc8d97b,1.85);beacon(-17,13,0xc99568,1.65);beacon(17,13,0xc99568,1.65);beacon(17,0,0x93b7df,1.65);beacon(-17,-13,0x93b7df,1.65);beacon(0,-9.5,0x9fd8ff,1.9);sign('دليل المنزل: ← الصالة  |  ← مكتب فيصل  |  → غرفة الطعام  |  → المكتبة  |  خلفك المدخل  |  أمامك الدرج', [0,3.45,18.75], Math.PI, 8.2);sign('← مكتب فيصل',[-9.2,2.8,1.1],Math.PI/2,2.9);sign('→ المكتبة',[9.2,2.8,1.1],-Math.PI/2,2.8);box('frameOfficeTop',[.5,.25,5.7],[-6.02,2.45,0],facade,{cast:false});box('frameOfficeL',[.5,2.7,.35],[-6.02,1.35,-2.7],facade,{cast:false});box('frameOfficeR',[.5,2.7,.35],[-6.02,1.35,2.7],facade,{cast:false});box('frameKitchenTop',[.5,.25,5.7],[6.02,2.45,-13],facade,{cast:false});box('frameKitchenL',[.5,2.7,.35],[6.02,1.35,-15.7],facade,{cast:false});box('frameKitchenR',[.5,2.7,.35],[6.02,1.35,-10.3],facade,{cast:false});sign('← الصالة',[-9.2,2.8,13],Math.PI/2,2.6);sign('→ غرفة الطعام',[9.2,2.8,13],-Math.PI/2,3.2);sign('← الخدمة / الغسيل',[-9.2,2.8,-13],Math.PI/2,3.5);sign('→ المطبخ',[9.2,2.8,-13],-Math.PI/2,2.6);sign('↑ الطابق العلوي',[0,3.25,-12.9],0,2.7);sign('↓ البدروم',[3.6,2.8,-18.7],0,2.2);makePortal('portalOfficeIn','دخول مكتب فيصل',[ -5.55,1.35,0],[.16,2.45,5.8],[-8.65,0],'دخلت مكتب فيصل');makePortal('portalOfficeOut','الخروج إلى البهو',[ -6.45,1.35,0],[.16,2.45,5.8],[-3.8,0],'خرجت إلى البهو');makePortal('portalKitchenIn','دخول المطبخ',[ 5.55,1.35,-13],[.16,2.45,5.8],[8.7,-13],'دخلت المطبخ');makePortal('portalKitchenOut','الخروج إلى البهو',[ 6.45,1.35,-13],[.16,2.45,5.8],[3.8,-13],'خرجت إلى البهو');box('hallBench1',[2.1,.52,.7],[-3.8,.26,18.2],darkWood,{col:true});box('hallBench2',[2.1,.52,.7],[3.8,.26,18.2],darkWood,{col:true});plant(-5.2,18.2);plant(5.2,18.2);
+// living
+rug(-17,14,14,10,0x554039);sofa(-20,14,Math.PI/2);sofa(-14,14,-Math.PI/2);table(-18.2,14,2.6,1.2,.52);bookcase(-27.4,12.5,3,2.8);bookcase(-27.4,16.1,3,2.5);box('livingConsole',[3.1,.78,.55],[-24.2,.39,18],darkWood,{col:true});box('livingTV',[2.4,1.45,.08],[-10.1,1.55,14],black,{cast:false});plant(-9,18);roomLight(-17,14);sign('الصالة الرئيسية',[-6.15,2.9,13],-Math.PI/2,2.6);
+// dining
+rug(17,14,14,10,0x3c4c56);table(17,14,6.4,2.0,.82);for(const x of [13.6,15.3,17,18.7,20.4]){const c=box('chair',[.58,.85,.58],[x,.43,12.65],darkWood,{col:true});box('chairBack',[.58,.75,.1],[x,1.05,12.93],darkWood)}for(const x of [13.6,15.3,17,18.7,20.4]){const c=box('chair2',[.58,.85,.58],[x,.43,15.35],darkWood,{col:true});box('chair2Back',[.58,.75,.1],[x,1.05,15.07],darkWood)}box('buffet',[3.2,.86,.7],[24.5,.43,18],darkWood,{col:true});roomLight(17,14);sign('غرفة الطعام',[6.15,2.9,13],Math.PI/2,2.3);
+// victim office crime scene left-middle
+rug(-17,.2,15,10,0x3d2c27);desk(-17,-1.1,0);bookcase(-27.3,3.8,3.2,2.8);bookcase(-27.3,-3.7,3.2,2.8);box('officeChair',[1.1,.92,1.1],[-15.4,.46,2.6],fabric,{col:true});box('officeShelf',[3.1,.84,.7],[-24.3,.42,4.7],darkWood,{col:true});box('officeCab1',[1.1,1.25,.72],[-26.0,.63,-1.3],darkWood,{col:true});box('officeCab2',[1.1,1.25,.72],[-26.0,.63,1.0],darkWood,{col:true});box('officeVisitor1',[.95,.9,.95],[-13.0,.45,3.1],fabric,{col:true});box('officeVisitor2',[.95,.9,.95],[-13.0,.45,-3.0],fabric,{col:true});box('officeSideTable',[1.15,.62,.82],[-12.2,.31,.15],darkWood,{col:true});box('officePainting',[3.6,1.6,.07],[-17,2.2,4.85],mat(0x6a5145,.8),{cast:false});box('officeCredenza',[3.8,.9,.72],[-22.5,.45,-4.6],darkWood,{col:true});plant(-10.8,-4.4);plant(-10.8,4.3);roomLight(-17,.2);sign('مكتب فيصل — مسرح الجريمة',[-6.15,2.9,0],-Math.PI/2,3.0);const officeDoorMesh=box('officeDoorLeaf',[.12,2.7,2.35],[-6.02,1.35,0],darkWood,{cast:true});officeDoorMesh.visible=false;let officeDoorOpened=true;addCol(-6.02,0,.18,2.42);const officeDoorBlock=colliders.pop();solid('officeConsole',[1.8,.86,.45],[-24.8,.43,-4.8],darkWood);box('officeLamp',[.22,.46,.22],[-15.5,1.18,-.6],brass,{cast:false});plant(-10.8,-4.4);
+// family library right-middle
+rug(17,.2,15,10,0x2e3c49);bookcase(27.35,3.7,3.0,2.8);bookcase(27.35,-3.7,3.0,2.8);sofa(17,2,0);desk(17,-3,Math.PI);box('readingTable',[1.5,.72,.8],[18.8,.36,2.8],darkWood,{col:true});box('armChair',[1.1,.82,1.1],[14.4,.41,2.9],fabric,{col:true});roomLight(17,.2);sign('المكتبة العائلية',[6.15,2.9,0],Math.PI/2,2.4);
+// laundry/maid work left rear
+solid('counter', [7,.9,.8],[-17,.45,-18],marble);for(const x of [-22,-19,-16]){const w=box('washer',[2.2,1.8,2.0],[x,.9,-10],mat(0xd9dde0,.45,.15),{col:true});const door=new THREE.Mesh(new THREE.CircleGeometry(.58,24),glass);door.position.set(x,.95,-8.99);scene.add(door)}roomLight(-17,-14);sign('غرفة الغسيل والخدمة',[-6.15,2.9,-13],-Math.PI/2,2.6);
+// kitchen right rear
+solid('island',[7,1,2.4],[17,.5,-14],marble);solid('kcounter',[12,.9,.8],[17,.45,-20],darkWood);for(const x of [12,15,18,21])box('cab',[2.4,1.25,.65],[x,3.15,-20.1],darkWood);for(const x of [12,15,18,21])box('lowerCab',[2.3,.9,.85],[x,.45,-20],darkWood,{col:true});box('fridge',[2.3,3.1,1.2],[25.3,1.55,-17],mat(0x9aa1a5,.28,.72),{col:true});box('sinkBase',[2.6,.9,.9],[10.9,.45,-20],darkWood);box('stove',[2.1,.9,.9],[23.1,.45,-20],black);table(18.2,-9.9,2.5,1.2,.78);for(const p of [[15.9,-10.9],[18.2,-10.9],[15.9,-8.9],[18.2,-8.9]]){const c=box('kChair',[.52,.82,.52],[p[0],.41,p[1]],darkWood,{col:true});box('kBack',[.52,.55,.1],[p[0],.98,p[1]+.2],darkWood,{cast:false})}box('microwave',[1.2,.65,.9],[12.3,1.26,-20],metal,{cast:false});box('pantry',[1.8,2.8,1.1],[25.1,1.4,-11.8],darkWood,{col:true});box('fruitBowl',[.8,.18,.8],[17,1.03,-14],mat(0xdcc8a5,.8),{cast:false});box('dishRack',[1.5,.35,.6],[10.9,1.2,-19.5],metal,{cast:false});for(const p of [[14,2.3,-14],[20,2.3,-14]]){const pend=new THREE.PointLight(0xffd7a5,26,11,2);pend.position.set(...p);scene.add(pend);cyl('pend',.08,1.2,[p[0],2.9,p[2]],black,[Math.PI/2,0,0])}roomLight(17,-14);sign('المطبخ',[6.15,2.9,-13],Math.PI/2,2.2);
+// stairs: upper center rear, basement slightly right; actual visible steps. No interaction buttons.
+for(let i=0;i<14;i++){box('upStep',[4.4,.16,.86],[0,.08+i*.14,-7.3-i*.48],marble,{cast:true});}box('upLanding',[6,.18,2.4],[0,2.02,-14.1],marble,{cast:false});for(let i=0;i<12;i++){box('downStep',[2.4,.15,.82],[3.6,.075,-15.1-i*.45],stone,{cast:true});}sign('الطابق العلوي',[0,3.1,-15.2],0,1.8);sign('البدروم',[3.6,2.6,-20.4],0,1.5);
 
-    function createHeart() {
-      const heart = document.createElement("div");
-      heart.className = "heart";
-      heart.textContent = Math.random() > 0.5 ? "❤" : "♡";
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.fontSize = (Math.random() * 28 + 16) + "px";
-      heart.style.animationDuration = (Math.random() * 5 + 6) + "s";
-      heart.style.animationDelay = Math.random() * 2 + "s";
-      heartsContainer.appendChild(heart);
+// ---------- UPPER PLAYABLE SPACE ----------
+box('upperFloor',[42,.18,42],[-120,.02,0],wood,{cast:false});wallX('uN',-120,-21,42);wallX('uS',-120,21,42);wallZ('uW',-141,0,42);wallZ('uE',-99,0,42);gapZ('uC1',-116,-21,21,12,2.8);gapZ('uC2',-116,-21,21,-9,2.8);gapZ('uC3',-104,-21,21,12,2.8);gapZ('uC4',-104,-21,21,-9,2.8);gapX('uSplit1',-141,-99,3,-120,3);gapX('uSplit2',-141,-99,-7,-120,3);
+// wife suite
+rug(-130,-12,12,11,0x76524b);bed(-130,-12);wardrobe(-139,-12,3.4);solid('vanity',[2.8,.82,.66],[-126,.41,-18],darkWood);box('mirror',[2.1,1.5,.06],[-126,1.7,-18.35],glass,{cast:false});for(const x of [-126.7,-126.2,-125.7])cyl('cosmetic',.045,.18,[x,.94,-18],mat(0xd38f9c,.45));box('wifeBench',[1.5,.46,.6],[-124.4,.24,-8.9],fabric,{col:true});plant(-120,-16.5);roomLight(-130,-12);sign('جناح نورة — الزوجة',[-116.15,2.9,-9],-Math.PI/2,2.3);
+// son room
+rug(-110,-12,11,11,0x344d63);bed(-110,-12);wardrobe(-101,-15,3);desk(-110,-18,Math.PI);bookcase(-118,-14,2.3,2.4);box('sonNightstand',[.8,.62,.8],[-113.6,.31,-9.7],darkWood,{col:true});box('sonBean',[1.2,.55,1.2],[-106.3,.28,-15.3],fabric,{col:true});box('sonShelf',[2.0,.18,.5],[-118.2,1.55,-17.3],darkWood,{col:true});box('sonCabinet',[1.8,1.1,.6],[-103.6,.55,-8.9],darkWood,{col:true});box('sonPinboard',[1.6,1.0,.06],[-115.9,1.7,-18.35],mat(0x9b8a72,.9),{cast:false});table(-106.5,-9.2,2.0,.9,.64);roomLight(-110,-12);sign('غرفة ماجد — الابن',[-104.15,2.9,-9],Math.PI/2,2.2);
+// maid room
+rug(-130,12,11,10,0x4f4139);bed(-132,12);wardrobe(-139,13,2.6);table(-126,14,2,1,.65);roomLight(-130,12);sign('غرفة هدى — الخادمة',[-116.15,2.9,12],-Math.PI/2,2.2);
+// guest/partner room
+rug(-110,12,11,10,0x3c434b);bed(-108,13);wardrobe(-101,13,2.8);desk(-110,8,0);roomLight(-110,12);sign('جناح الضيوف',[-104.15,2.9,12],Math.PI/2,1.8);
+// landing lounge
+sofa(-120,1,0);table(-120,-1,2,.9,.5);roomLight(-120,1);sign('صالة الطابق العلوي',[-120,3.1,20.75],0,2.2);
+// upper stair visual descent at entrance
+for(let i=0;i<10;i++)box('uDown',[4,.15,.8],[-120,.08+i*.13,17-i*.5],marble,{cast:true});
 
-      setTimeout(() => {
-        heart.remove();
-      }, 12000);
-    }
+// ---------- BASEMENT ----------
+box('basFloor',[42,.18,42],[120,.02,0],stone,{cast:false});wallX('bN',120,-21,42,3.9);wallX('bS',120,21,42,3.9);wallZ('bW',99,0,42,3.9);wallZ('bE',141,0,42,3.9);gapZ('bC1',116,-21,21,11,2.8,3.9);gapZ('bC2',116,-21,21,-9,2.8,3.9);gapZ('bC3',124,-21,21,11,2.8,3.9);gapZ('bC4',124,-21,21,-9,2.8,3.9);gapX('bSplit1',99,141,3,120,3,3.9);gapX('bSplit2',99,141,-7,120,3,3.9);
+// CCTV/security
+for(const x of [105,108,111]){const d=desk(x,13,Math.PI);box('monitor',[1.25,.72,.08],[x,1.65,12.35],mat(0x102733,.25,.15));}roomLight(108,12,3.4,36);sign('غرفة الكاميرات',[116.15,2.5,11],Math.PI/2,1.8);const cctvWall=box('cctvWall',[.1,2.2,3.6],[118.8,1.45,12],black,{cast:false});makeEvidenceMesh('cctvTamper',cctvWall,'فحص شاشة الكاميرات وإصلاحها','cctv');const cctvBig=box('cctvBig',[.08,1.5,2.7],[118.7,1.65,16.5],black,{cast:false});cctvBig.userData.interactive={id:'cctvReplay',label:'فتح الشاشة الكبيرة للتسجيلات',action:'cctvScreen'};interactables.push(cctvBig);
+// electrical
+for(const x of [128,132,136])solid('panel',[2.0,2.4,.65],[x,1.2,13],black);roomLight(132,12,3.4,30);sign('غرفة الكهرباء',[124.15,2.5,11],-Math.PI/2,1.8);
+// storage/weapon
+for(const z of [-18,-14,-10])solid('shelf',[6,2.2,.6],[106,1.1,z],darkWood);roomLight(108,-13,3.4,30);sign('المخزن',[116.15,2.5,-9],Math.PI/2,1.5);
+// wine/utility
+for(const x of [129,133,137])for(const z of [-17,-14,-11])cyl('barrel',.48,1.1,[x,.55,z],darkWood,[0,0,Math.PI/2]);roomLight(132,-13,3.4,28);sign('قبو التخزين',[124.15,2.5,-9],-Math.PI/2,1.7);
+for(let i=0;i<10;i++)box('bUp',[3.2,.15,.8],[120,.08+i*.11,17-i*.5],stone,{cast:true});
 
-    setInterval(createHeart, 320);
+// ---------- VEHICLES ----------
+function makeCar(color=0x222b33,suv=false){const g=new THREE.Group(),paint=phys(color,.17,.72),rub=mat(0x090a0b,.92);const body=new THREE.Mesh(new THREE.BoxGeometry(suv?2.2:2.05,suv?.78:.58,suv?4.8:4.35),paint);body.position.y=.72;body.castShadow=true;g.add(body);const cabin=new THREE.Mesh(new THREE.BoxGeometry(suv?1.9:1.72,suv?.9:.76,suv?2.45:2.0),paint);cabin.position.set(0,1.3,.05);g.add(cabin);const front=new THREE.Mesh(new THREE.BoxGeometry(suv?1.72:1.55,.58,.045),glass);front.position.set(0,1.38,-1.02);front.rotation.x=-.18;g.add(front);for(const sx of [-1.04,1.04])for(const sz of [-1.5,1.5]){let w=new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.25,24),rub);w.rotation.z=Math.PI/2;w.position.set(sx,.42,sz);g.add(w)}const dash=new THREE.Mesh(new THREE.BoxGeometry(1.7,.22,.42),black);dash.position.set(0,1.18,-.82);g.add(dash);const steer=new THREE.Mesh(new THREE.TorusGeometry(.19,.025,8,24),black);steer.position.set(-.45,1.3,-1.02);steer.rotation.x=Math.PI/2;g.add(steer);scene.add(g);return g}
+const car=makeCar(0x1c252d,false);car.position.set(0,0,168);const victimCar=makeCar(0x44494c,true);victimCar.position.set(34,0,2);const sonCar=makeCar(0x1d2126,false);sonCar.position.set(44,0,2);solid('hutFloor',[12,.14,10],[-18,.07,152],wood);box('hutBackWall',[10,2.9,.18],[-18,1.45,156.9],mat(0x6f6051,.9),{col:true,cast:false});box('hutLeftWall',[.18,2.9,9.6],[-23.9,1.45,152],mat(0x6f6051,.9),{col:true,cast:false});box('hutRightWall',[.18,2.9,9.6],[-12.1,1.45,152],mat(0x6f6051,.9),{col:true,cast:false});box('hutFrontLeft',[3.9,2.9,.18],[-21.0,1.45,147.1],mat(0x6f6051,.9),{col:true,cast:false});box('hutFrontRight',[3.9,2.9,.18],[-15.0,1.45,147.1],mat(0x6f6051,.9),{col:true,cast:false});box('hutDoorTop',[2.4,.48,.18],[-18,2.66,147.1],mat(0x5c4c3f,.92),{cast:false});box('hutDoorPostL',[.22,2.35,.22],[-19.15,1.18,147.1],darkWood,{cast:false});box('hutDoorPostR',[.22,2.35,.22],[-16.85,1.18,147.1],darkWood,{cast:false});box('hutDoorLeaf',[1.0,2.15,.08],[-20.0,1.08,147.55],darkWood,{cast:false});scene.getObjectByName('hutDoorLeaf').rotation.y=.9;box('hutRoof',[12.8,.26,10.8],[-18,3.12,152],mat(0x3f3128,.88),{cast:false});box('hutRoofTrim',[11.6,.18,9.8],[-18,2.98,152],mat(0x5c4c3f,.88),{cast:false});box('hutWindowL',[1.5,1.15,.08],[-23.65,1.75,151],glass,{cast:false,receive:false});box('hutWindowR',[1.5,1.15,.08],[-12.35,1.75,151],glass,{cast:false,receive:false});box('hutThreshold',[2.6,.06,1.2],[-18,.05,147.8],stone,{cast:false});guideStrip(-18,145.9,2.2,3.8,0xc59f54);sign('كوخ التحقيق الخارجي',[-18,3.7,146.55],0,3.5);sign('الباب الرئيسي',[-18,2.25,146.9],0,1.9);makePortal('portalHutIn','دخول كوخ التحقيق',[-18,1.35,147.65],[1.9,2.3,.18],[-18,150.05],'دخلت كوخ التحقيق الخارجي');makePortal('portalHutOut','الخروج من كوخ التحقيق',[-18,1.35,148.55],[1.9,2.3,.18],[-18,145.9],'خرجت من كوخ التحقيق');roomLight(-18,152.2,2.8,28);rug(-18,152.6,5.8,4.6,0x6a5844);solid('hutDesk',[3.2,.82,1.3],[-18,.41,153.35],darkWood);const summonLaptop=box('summonLaptop',[.82,.45,.08],[-18,1.1,152.95],black,{cast:false});makeEvidenceMesh('interrogationDesk',summonLaptop,'فتح لابتوب الاستدعاء والتحقيق','computer');box('hutChair1',[.85,.92,.85],[-19.75,.46,151.95],fabric,{col:true});box('hutChair2',[.85,.92,.85],[-16.25,.46,151.95],fabric,{col:true});box('hutCabinet',[1.55,1.05,.55],[-22.6,.53,154.45],darkWood,{col:true});box('hutShelf',[2.4,.14,.45],[-13.7,1.6,154.7],darkWood,{col:true});box('hutBoard',[2.5,1.2,.06],[-18,2.0,156.78],mat(0x8b7758,.92),{cast:false});box('hutLampBase',[.32,.1,.32],[-18.95,1.08,153.2],brass,{cast:false});box('hutLampStem',[.06,.42,.06],[-18.95,1.31,153.2],brass,{cast:false});box('hutLampHead',[.26,.16,.26],[-18.95,1.56,153.2],brass,{cast:false});let carYaw=0,carSpeed=0,carSteer=0;const driverOffset=new THREE.Vector3(-.48,1.4,-.1),passengerOffset=new THREE.Vector3(.48,1.4,-.1);
 
-    function showSecret() {
-      const msg = document.getElementById("secretMessage");
-      msg.style.display = "block";
-      msg.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
+// ---------- CHARACTERS ----------
+function makeHuman(g='boy',clothes=0x394d5e,hair=0x2b211c){const root=new THREE.Group(),skin=phys(g==='girl'?0xc89376:0xb77f62,.58,.02),cloth=mat(clothes,.83),dark=mat(0x24262a,.87);const torso=new THREE.Mesh(new THREE.CapsuleGeometry(g==='girl'?.22:.25,.72,8,18),cloth);torso.position.y=1.16;root.add(torso);const neck=cylLocal(.09,.16,skin);neck.position.y=1.65;root.add(neck);const head=new THREE.Mesh(new THREE.SphereGeometry(.215,28,20),skin);head.scale.set(.92,1.08,.92);head.position.y=1.9;root.add(head);const nose=new THREE.Mesh(new THREE.ConeGeometry(.035,.09,12),skin);nose.position.set(0,1.91,-.205);nose.rotation.x=-Math.PI/2;root.add(nose);for(const x of [-.072,.072]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.022,12,8),mat(0x17191a,.3));eye.position.set(x,1.96,-.195);root.add(eye)}const mouth=new THREE.Mesh(new THREE.BoxGeometry(.08,.014,.01),mat(0x70403d,.6));mouth.position.set(0,1.84,-.211);root.add(mouth);const hairCap=new THREE.Mesh(new THREE.SphereGeometry(.22,24,14,0,Math.PI*2,0,Math.PI*.55),mat(hair,.8));hairCap.position.set(0,2.04,0);root.add(hairCap);if(g==='girl'){for(const x of [-.18,.18]){const lock=new THREE.Mesh(new THREE.CapsuleGeometry(.04,.55,5,8),mat(hair,.82));lock.position.set(x,1.72,.03);root.add(lock)}}for(const sx of [-.17,.17]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.72,6,12),dark);leg.position.set(sx,.48,0);root.add(leg)}for(const sx of [-.34,.34]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.065,.63,6,12),cloth);arm.position.set(sx,1.15,0);arm.rotation.z=sx<0?.13:-.13;root.add(arm)}root.userData.baseY=0;return root}function cylLocal(r,h,ma){return new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,16),ma)}
+const npcDefs={
+ wife:{name:'نورة الروان',role:'زوجة الضحية',gender:'girl',color:0x72576d,intro:'زوجة فيصل. تبدو متوترة لكنها محافظة على تماسكها، وتؤكد أنها كانت في جناحها وقت الجريمة.',choices:[
+ {q:'أين كنتِ بين ١٠:٤٠ و١٠:٥٠ مساءً؟',a:'كنت في جناحي، تحديدًا بين غرفة الملابس وطاولة الزينة. كنت أبدّل ملابسي وأجهز نفسي للنوم.'},
+ {q:'متى كانت آخر مرة رأيتِ فيها فيصل حيًا؟',a:'رأيته قبل العاشرة بقليل. كان متجهًا إلى مكتبه ومعه لابتوبه، وقال إنه يريد إنهاء بعض الأعمال.'},
+ {q:'كيف كانت علاقتك بفيصل مؤخرًا؟',a:'كانت بيننا مناقشات عائلية وموضوعات تخص البيت، لكن لم تصل إلى شيء غير طبيعي أو عدائي.'},
+ {q:'هل سمعْتِ أي صوت مريب تلك الليلة؟',a:'سمعت حركة بعيدة في الممر ثم لاحقًا صوتًا خافتًا ظننته بابًا أُغلق، لكنني لم أخرج لأتأكد.'},
+ {q:'هل نزلتِ إلى المطبخ في ذلك الوقت؟',a:'نزلت قبل الجريمة بوقت، شربت ماء ثم عدت إلى جناحي. بعد ذلك لم أرجع للمطبخ.'},
+ {q:'هل شاهدتِ خالد قبل وقوع الجريمة؟',a:'رأيته في أول المساء فقط أثناء وجوده مع فيصل. بعد ذلك لم أتحدث معه مباشرة.'},
+ {q:'هل كان فيصل منزعجًا من شيء قبل موته؟',a:'نعم، كان مشدود الأعصاب بسبب ملف في العمل. قال إنه يريد إنهاء موضوع مهم الليلة.'},
+ {q:'هل معكِ ما يثبت أنك بقيتِ في جناحك؟',a:'توجد مستحضراتي وأغراضي مفتوحة، كما أنني أجريت اتصالًا من الجناح وكنت أستعد للنوم.',need:'wifeRoutine'},
+ {q:'وجدنا بصماتك على كوب الماء في المطبخ.',a:'صحيح، أنا استخدمت ذلك الكوب بنفسي. شربت ماء ثم تركته على الجزيرة قبل أن أصعد.',need:'wifeGlass'},
+ {q:'هل لديكِ سبب يجعلكِ تؤذين فيصل؟',a:'لا. مهما اختلفنا، هو زوجي ووالد ابني، ولم يكن عندي دافع لأن أقتله.'}
+ ]},
+ son:{name:'ماجد الروان',role:'ابن الضحية',gender:'boy',color:0x36536b,intro:'ابن الضحية وطالب جامعي. لديه غرفة خاصة في الطابق العلوي ويقول إنه أوصل القهوة لوالده ثم عاد للمذاكرة.',choices:[
+ {q:'متى دخلت على والدك آخر مرة؟',a:'دخلت عليه قبل الجريمة بنحو نصف ساعة تقريبًا. وضعت صينية القهوة أمامه وخرجت مباشرة.'},
+ {q:'كيف كان وضع والدك عندما رأيته؟',a:'كان جالسًا أمام اللابتوب ومنشغل جدًا. حتى عندما تحدثت معه كان رده مختصرًا.'},
+ {q:'وماذا فعلت بعد خروجك من المكتب؟',a:'رجعت لغرفتي، فتحت اللابتوب، وراجعت بعض الملفات الجامعية ثم جلست أذاكر.'},
+ {q:'هل كانت علاقتك بوالدك جيدة؟',a:'نعم، علاقتنا جيدة عمومًا. كان صارمًا أحيانًا، لكنه يدعمني في دراستي ومشروعي الصغير.'},
+ {q:'هل كنت تعلم عن خلافات والدك مع خالد؟',a:'كنت أعرف أن بينهما توتر في العمل، لأن والدي كان يتكلم عنه أكثر من مرة هذا الأسبوع.'},
+ {q:'هل سمعت أي حركة أثناء وجودك في غرفتك؟',a:'سمعت حركة بعيدة في الدور الأرضي، لكن لم أميّز من أين جاءت بالضبط.'},
+ {q:'هل نزلت مرة ثانية بعد توصيل القهوة؟',a:'لا، بقيت في الأعلى. لم أنزل إلا بعد الصراخ والارتباك لما بدأت الناس تتحرك.',need:'sonLaptop'},
+ {q:'لماذا بصماتك على باب المكتب؟',a:'لأنني فتحت الباب بيدي عندما دخلت بالقهوة. هذا طبيعي، وأنا لم أنكر دخولي أصلًا.',need:'officeDoor'},
+ {q:'وجدنا شيكًا باسمك في سيارة والدك.',a:'نعم، كان يمول مشروعي الصغير. الشيك ما كان سرًا، ووالدي نفسه من رتبه لي.',need:'garageCheque'},
+ {q:'هل لديك ما يبرئك من تنفيذ الجريمة؟',a:'سجل نشاط لابتوبي والملفات المفتوحة في غرفتي يوضح أنني كنت هناك بعد خروجي من المكتب.',need:'sonLaptop'}
+ ]},
+ cook:{name:'سامر حداد',role:'طباخ العائلة',gender:'boy',color:0x554f48,intro:'طباخ العائلة. كان يعمل في المطبخ وقت متأخر، والسكين الموجودة في المطبخ تعود لاستخدامه اليومي.',choices:[
+ {q:'أين كنت وقت وقوع الجريمة؟',a:'كنت في المطبخ أجهز آخر الأشياء وأتابع الفرن. ما غادرت منطقة الخدمة في تلك الدقائق.'},
+ {q:'متى كانت آخر مرة رأيت فيها فيصل؟',a:'في وقت أبكر من الليل عندما طُلبت القهوة، وبعدها لم أقابله وجهًا لوجه.'},
+ {q:'هل كنت وحدك في المطبخ؟',a:'كنت أتحرك بين المطبخ والمخزن القريب، لكن ضمن نفس المنطقة. هدى مرت من هناك أيضًا.'},
+ {q:'هل سمعت أي شيء غير طبيعي؟',a:'سمعت صوت باب أو حركة في مكان بعيد، لكن البيت كبير وفيه حركة، فما انتبهت كثير.'},
+ {q:'ما علاقتك بخالد؟',a:'مجرد معرفة سطحية. أراه عندما يأتي للاجتماعات، ولا يوجد بيننا احتكاك مباشر.'},
+ {q:'هل دخلت المكتب الليلة؟',a:'لا، لم أدخل المكتب ليلتها. عملي كله كان في المطبخ وغرفة الطعام.'},
+ {q:'هل غادر أحد المطبخ بشكل مريب؟',a:'لا أقدر أجزم، لكن الممر الخلفي كان هادئًا أغلب الوقت.'},
+ {q:'السكين في المطبخ عليها بصماتك.',a:'أكيد، هذه سكينتي اليومية. استخدمتها في تجهيز العشاء ثم تركتها في المطبخ.',need:'cookKnife'},
+ {q:'هل يوجد ما يدعم بقاءك في المطبخ؟',a:'نعم، سجل الفرن والمؤقت والحالة التي كانت عليها الأطعمة يبين أنني كنت أتابعها وقتها.',need:'cookAlibi'},
+ {q:'هل عندك دافع لقتل فيصل؟',a:'أبدًا. أنا موظف عند العائلة فقط، وليس بيني وبينه أي مشكلة شخصية.'}
+ ]},
+ maid:{name:'هدى سالم',role:'مدبرة المنزل',gender:'girl',color:0x4f665b,intro:'مدبرة المنزل. هي أول من عثرت على الجثة واتصلت بالشرطة، وتعرف ترتيب البيت وخط سير العاملين.',choices:[
+ {q:'كيف اكتشفتِ الجثة؟',a:'ذهبت لأجمع الأكواب وأرتب ما بقي قبل نهاية الليل. وجدت الباب مواربًا، ناديت فيصل ولم يرد، ثم رأيته على الكرسي.'},
+ {q:'ما أول شيء لاحظتِه داخل المكتب؟',a:'الهدوء كان غريبًا، ثم رأيت الدم والكرسي واللابتوب مفتوحًا. وقتها تراجعت واتصلت فورًا.'},
+ {q:'متى نظفتِ المكتب آخر مرة؟',a:'نظفته في المساء ضمن الجدول اليومي، وبعدها لم أعد إليه حتى لحظة العثور على الجثة.'},
+ {q:'هل كان باب المكتب مغلقًا تمامًا؟',a:'لا، كان مواربًا قليلًا، وهذا ما جعلني أتوقف وأنتبه قبل أن أدخل بالكامل.'},
+ {q:'هل رأيتِ أي شخص يتحرك قرب الكراج أو الممر الخلفي؟',a:'لم أرَ شخصًا بوضوح، لكن سمعت حركة قرب جهة الكراج في وقت متأخر.'},
+ {q:'هل كان خالد ما يزال موجودًا عندما رأيتِه آخر مرة؟',a:'رأيته في وقت أبكر خلال المساء، وبعدها لم أعد متأكدة هل غادر تمامًا أم لا.'},
+ {q:'هل لاحظتِ توترًا بين أفراد العائلة؟',a:'كان هناك توتر عام، خاصة بعد زيارة خالد. البيت كله كان هادئًا لكن الجو غير مريح.'},
+ {q:'هل غيّر أحد ترتيب المكتب بعد العشاء؟',a:'لا أعرف، لكن عندما دخلت وجدت كل شيء كأن العمل توقف فجأة في منتصفه.'},
+ {q:'هل لديك ما يثبت وقت دخولك للمكتب؟',a:'نعم، وقت بلاغي واستدعائي للشرطة مسجل، كما أنني دخلت فقط عندما ذهبت أجمع الأكواب.',need:'maidDiscovery'},
+ {q:'هل تعتقدين أن الجاني يعرف البيت؟',a:'نعم، أشعر أنه يعرف المكان أو على الأقل تحرك فيه بثقة، لأن الدخول والخروج تمّا بهدوء.'}
+ ]},
+ partner:{name:'خالد العتيبي',role:'شريك أعمال الضحية',gender:'boy',color:0x242a30,intro:'شريك أعمال فيصل في مشروع الروان التجاري. كانت بينهما خلافات عملية وضغط كبير في الأيام الأخيرة.',choices:[
+ {q:'ما طبيعة علاقتك المهنية بفيصل؟',a:'نحن شريكان في مشروع الروان التجاري، ونعمل معًا منذ فترة. العلاقة عملية لكنها شهدت توترًا في الآونة الأخيرة.'},
+ {q:'ما الذي ناقشتماه الليلة؟',a:'ناقشنا أمورًا مالية وإدارية تخص المشروع، وكان النقاش حادًا بعض الشيء لكنه لم يكن الأول بيننا.'},
+ {q:'لماذا احتدّ النقاش بينكما؟',a:'لأن فيصل أراد إيقاف بعض الإجراءات حتى يراجع الملفات بنفسه، وأنا رأيت أن هذا سيعطل المشروع.'},
+ {q:'متى غادرت القصر حسب كلامك؟',a:'غادرت تقريبًا قبل العاشرة. خرجت من البيت واعتبرت أن الاجتماع انتهى.'},
+ {q:'هل عدت إلى الداخل بعد مغادرتك؟',a:'لا، بحسب ما أذكر لم أرجع للبيت بعد خروجي.'},
+ {q:'هل لمست سيارة فيصل أو مررت بالكراج؟',a:'مررت قرب الكراج في وقت أبكر من المساء، لكن لم يكن لدي سبب لأعبث بأي شيء هناك.'},
+ {q:'كيف كانت حالة فيصل النفسية عندما تركته؟',a:'كان منزعجًا ومصممًا على مراجعة الملف حتى النهاية، ولم يكن يريد تأجيل الموضوع.'},
+ {q:'وجدنا أن هاتفك بقي على شبكة القصر حتى ١٠:٤٩ مساءً.',a:'هذا أمر أربكني بصراحة. ربما بقي الهاتف قريبًا من المكان أو حدث شيء لم أنتبه له.',need:'partnerPhone'},
+ {q:'الكاميرات بعد إصلاحها تُظهر شخصًا خرج من سيارة فيصل بعد توقيت مغادرتك.',a:'إذا ظهر ذلك فالأمر معقد... لا أريد تفسيرًا ناقصًا الآن، لكني لا أنكر أن وضعي صار صعبًا.',need:'cctvReplay'},
+ {q:'وجدنا سلاح الجريمة وربطناه بحركتك قرب المكتب والخدمة.',a:'لم أكن أنوي أن تصل الأمور إلى هذه النهاية. ذهبت لأواجه فيصل، ثم فقدت السيطرة في لحظة غضب.',need:'murderWeapon'}
+ ]}
+};
+const npcs={};for(const [id,d] of Object.entries(npcDefs)){const n=makeHuman(d.gender,d.color);n.userData.id=id;n.position.set(0,0,13+Object.keys(npcs).length*.9);scene.add(n);npcs[id]=n;const hit=new THREE.Mesh(new THREE.CapsuleGeometry(.38,1.35,5,10),new THREE.MeshBasicMaterial({transparent:true,opacity:0}));hit.position.set(0,1,0);n.add(hit);hit.userData.npc=id;interactables.push(hit)}
+const routines={wife:[[-130,-15],[-126,-18],[-130,-12]],son:[[-110,-18],[-110,-12],[-107,-17]],cook:[[17,-14],[21,-19],[14,-19]],maid:[[-130,12],[-17,-14],[-128,15]],partner:[[-110,10],[-106,8],[-112,14]]};let routinesActive=false;
 
-    const date = new Date();
-    const options = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
-    document.getElementById("todayDate").textContent = "اليوم: " + date.toLocaleDateString("ar-SA", options);
+// ---------- CORPSE / CRIME SCENE ----------
+function makeCorpse(){const g=new THREE.Group(),cloth=mat(0x26313a,.9),skin=mat(0xb98368,.72);const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.7,8,18),cloth);torso.rotation.x=Math.PI/2.7;torso.position.set(0,1.1,.2);g.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.22,22,16),skin);head.position.set(0,1.2,-.58);g.add(head);for(const x of [-.15,.15]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.72,6,12),cloth);leg.position.set(x,.55,.65);leg.rotation.x=-.28;g.add(leg)}g.position.set(-17,0,-.2);scene.add(g);return g}const corpse=makeCorpse();const chair=solid('officeChair',[1.1,1.0,1.0],[-17,.5,.35],fabric);const wound=new THREE.Mesh(new THREE.CircleGeometry(.13,24),blood);wound.position.set(-17,1.18,-.55);wound.rotation.x=-Math.PI/2.6;scene.add(wound);const bloodPool=new THREE.Mesh(new THREE.CircleGeometry(.72,32),blood);bloodPool.scale.set(1.4,.65,1);bloodPool.rotation.x=-Math.PI/2;bloodPool.position.set(-17,.035,-.9);scene.add(bloodPool);
 
-    let smileNumber = 0;
-    const smiles = document.getElementById("smiles");
-    const timer = setInterval(() => {
-      smileNumber += 17;
-      smiles.textContent = smileNumber + "+";
-      if (smileNumber >= 999) {
-        smiles.textContent = "999+";
-        clearInterval(timer);
-      }
-    }, 35);
-  </script>
-</body>
-</html>
+// ---------- EVIDENCE DATA ----------
+const evidence={
+ body:{title:'معاينة جثة فيصل',tag:'مسرح الجريمة',text:'الضحية جالس خلف المكتب. إصابة نافذة واحدة في أعلى الجذع مع نزف محدود حول الكرسي.',extra:'الوفاة المرجحة ١٠:٤٠–١٠:٥٠ مساءً. اتجاه الإصابة يوحي بأن الجاني اقترب بينما كان فيصل منشغلًا باللابتوب.'},
+ wound:{title:'اتجاه أثر الطعنة',tag:'طب شرعي',text:'مسار الإصابة مائل من الخلف إلى الأمام، ولا توجد آثار عراك كبير.',extra:'الجاني غالبًا فاجأ الضحية ولم يدخل في مواجهة طويلة.'},
+ victimID:{title:'هوية فيصل في جيبه',tag:'مسرح الجريمة • مقتنيات شخصية',text:'عُثر في جيب السترة على هوية فيصل وبطاقة دخول الشركة وساعة يد متوقفة تقريبًا عند ١٠:٤٦ مساءً.',extra:'تؤكد هوية الضحية وتنسجم مع وقت الوفاة التقريبي، ولا تشير إلى سرقة أو دافع سطو.'},
+ deskNote:{title:'مذكرة من درج المكتب',tag:'مكتب فيصل',text:'ورقة قصيرة داخل درج المكتب: «لقاء خالد كان متوترًا. إذا استمر في إخفاء التحويلات فسأوقفه غدًا مهما كان الثمن».',extra:'تُظهر أن فيصل كان يضغط على خالد مباشرة قبل ساعات من الجريمة، ما يقوّي الدافع المالي.'}, victimPhone:{title:'هاتف فيصل',tag:'مكتب فيصل • هاتف شخصي',text:'هاتف فيصل كان على يسار اللابتوب. سجل المكالمات ورسائل واتساب يكشف أن آخر تصعيد كان مع خالد.',extra:'المكالمات والرسائل تدعم أن خالد كان آخر من هدده بسبب ملف التحويلات، كما يظهر رقم فيصل ومحتوى اتصالاته الليلة.'},
+ wifeGlass:{title:'بصمات نورة على كوب الماء',tag:'المطبخ • بصمات',text:'بصمات واضحة للزوجة نورة على كوب ماء قرب جزيرة المطبخ.',extra:'تطابق قولها إنها شربت ماء قبل صعودها. الدليل يثبت وجودها بالمطبخ لكنه لا يضعها في المكتب.'},
+ cookKnife:{title:'سكين المطبخ — بصمات سامر',tag:'المطبخ • أداة حادة',text:'سكين طاهٍ تحمل بصمات سامر، لكن على النصل بقايا طماطم وزيوت طعام ولا يوجد دم.',extra:'دليل مشتبه لكنه لا يطابق سلاح الجريمة.'},
+ coffeeTray:{title:'صينية القهوة — بصمات ماجد',tag:'المكتب • بصمات',text:'بصمات ماجد موجودة على مقبض الصينية، بينما كوب القهوة يحمل بصمات فيصل أساسًا.',extra:'يدعم رواية ماجد بأنه حمل الصينية وتركها أمام والده.'},
+ officeDoor:{title:'بصمات ماجد على باب المكتب',tag:'المكتب • بصمات',text:'بصمات ماجد على المقبض الخارجي للباب.',extra:'متوقع إذا كان قد دخل قبل الجريمة لإيصال القهوة.'},
+ victimLaptop:{title:'وصية فيصل ومسودة التدقيق',tag:'لابتوب الضحية',text:'آخر الملفات المفتوحة: وصية تمنح ماجد حصة كبيرة، ومسودة بريد تطالب بتدقيق تحويلات خالد وإبعاده من مجلس الإدارة صباح الغد.',extra:'تعطي ماجد دافعًا ظاهريًا مرتبطًا بالورث، لكنها تعطي خالد دافعًا ماليًا أكثر مباشرة وخطورة.'},
+ sonLaptop:{title:'سجل لابتوب ماجد',tag:'غرفة ماجد',text:'ملف محاضرة مفتوح ونشاط لوحة مفاتيح متواصل من ١٠:٤١ مساءً إلى ١٠:٥٤ مساءً، مع مكالمة جماعية دراسية بدأت ١٠:٤٣ مساءً.',extra:'يدعم بقاء ماجد في غرفته أثناء وقت الوفاة.'},
+ wifeRoutine:{title:'سجل روتين نورة',tag:'جناح الزوجة',text:'مرآة العناية الذكية سجلت تشغيل الإضاءة ١٠:٣٤ مساءً وإطفاءها 22:51، وسجل هاتفها مكالمة مستمرة خلال معظم الفترة.',extra:'دليل زمني يدعم روايتها.'},
+ maidSchedule:{title:'جدول خدمة هدى',tag:'غرفة الخادمة',text:'الجدول الرقمي يؤكد تنظيف مكتب فيصل ٧:٠٥ مساءً، ثم مهمة غسيل في الجناح الخلفي من ١٠:٣٥ مساءً حتى ١٠:٥٥ مساءً.',extra:'لا يثبت براءتها وحده، لكنه متوافق مع روايتها.'},
+ ovenLog:{title:'سجل فرن المطبخ',tag:'المطبخ',text:'الفرن فُتح 22:40 وأُغلق ١٠:٤٩ مساءً، وحساس الحركة في المطبخ سجل نشاطًا متواصلاً.',extra:'يدعم وجود سامر في المطبخ وقت الجريمة.'},
+ garageCheque:{title:'شيك باسم ماجد في سيارة فيصل',tag:'الكراج • سيارة الضحية',text:'شيك بقيمة كبيرة باسم ماجد، لكنه مؤرخ للأسبوع القادم ومذيل بملاحظة: تمويل تأسيس الشركة.',extra:'دافع مالي ظاهري، لكن صياغة الشيك تبدو كدعم من الأب لا نزاعًا.'},
+ parkingLog:{title:'سجل خروج سيارة خالد',tag:'الأمن',text:'السجل يسجل خروج سيارة خالد ٩:٥٣ مساءً، لكن لا يوجد تسجيل لعبوره بوابة المشاة بنفسه.',extra:'من الممكن أن تكون السيارة غادرت بينما بقي خالد داخل العقار.'},
+ cctvTamper:{title:'تعطيل نظام الكاميرات',tag:'غرفة الكاميرات',text:'تم فصل أربع وصلات يدويًا قبل الجريمة، وليس عطلًا كهربائيًا طبيعيًا.',extra:'الجاني احتاج دخول غرفة الأمن أو معرفة بمكانها.'},
+ cctvReplay:{title:'التسجيلات المستعادة',tag:'كاميرات القصر',text:'كاميرا الكراج تظهر شخصًا بملابس سوداء يخرج من الجزء الخلفي لسيارة فيصل ١٠:٣١ مساءً. كاميرا الممر تظهر نفس الشخص يدخل المكتب ١٠:٤٤ مساءً ويخرج ١٠:٤٧ مساءً.',extra:'الشخص كان مختبئًا في سيارة فيصل قبل الجريمة، ما يفسر عدم تسجيل دخوله من البوابة.'},
+ murderWeapon:{title:'سلاح الجريمة ممسوح البصمات',tag:'البدروم • المخزن',text:'أداة طعن رفيعة مخبأة خلف صندوق أدوات. لا توجد بصمات قابلة للرفع.',extra:'مقاس وعمق النصل يطابقان أثر الجرح.'},
+ blackFiber:{title:'ألياف صوف سوداء على السلاح',tag:'مختبر ميداني',text:'ألياف سوداء دقيقة عالقة عند قاعدة المقبض.',extra:'تشبه قماش المعطف الأسود الذي كان خالد يرتديه في اجتماع المساء.'},
+ cufflink:{title:'زر كم منقوش K.A.',tag:'المكتب • خلف الستارة',text:'زر كم معدني صغير منقوش عليه الحرفان K.A. وُجد خلف ستارة المكتب.',extra:'يتطابق مع أحرف اسم خالد العتيبي، بينما يقول إنه لم يعد للمكتب بعد اجتماعه.'},
+ shoeprint:{title:'أثر حذاء في الحديقة',tag:'الحديقة الخلفية',text:'أثر حذاء رسمي مقاس 44 قرب ممر الخدمة، يتجه بعيدًا عن المنزل.',extra:'خالد يرتدي مقاس 44 وفق بطاقة الفندق المسجلة على طلب تنظيف الأحذية.'},
+ partnerPhone:{title:'موقع هاتف خالد',tag:'سجل رقمي',text:'هاتف خالد اتصل بشبكة Wi‑Fi الخاصة بالقصر حتى ١٠:٤٩ مساءً، رغم قوله إنه كان في الفندق منذ ٩:٥٠ مساءً.',extra:'تناقض مباشر مع أقواله ويكمل مسار الكاميرات.'},partnerInterview:{title:'استجواب خالد في كوخ التحقيق',tag:'استجواب خارجي',text:'خلال جلسة الاستجواب الخارجي بدأ خالد متماسكًا، ثم ارتبك عند مواجهته بسجل الشبكة والتسجيلات.',extra:'كلما زادت الأدلة عليه، أصبحت إجاباته أقرب للاعتراف بأنه اختبأ داخل سيارة فيصل ثم دخل المكتب من باب الخدمة.'}
+};
+const timeline=[['٧:٠٥ مساءً','هدى تنظف مكتب فيصل','maidSchedule'],['٩:٥٣ مساءً','سيارة خالد تغادر البوابة','parkingLog'],['١٠:٣١ مساءً','شخص أسود يخرج من سيارة فيصل داخل الكراج','cctvReplay'],['١٠:٣٤ مساءً','بدء روتين نورة في جناحها','wifeRoutine'],['22:40','نشاط الفرن والطباخ في المطبخ','ovenLog'],['١٠:٤١ مساءً','نشاط متواصل على لابتوب ماجد','sonLaptop'],['١٠:٤٤ مساءً','شخص أسود يدخل مكتب فيصل','cctvReplay'],['١٠:٤٧ مساءً','خروج الشخص من المكتب','cctvReplay'],['١٠:٤٩ مساءً','هاتف خالد ما زال على شبكة القصر','partnerPhone'],['١١:٠٧ مساءً','هدى تعثر على الجثة','body']];
+
+function makeEvidenceMesh(id,mesh,label,action='inspect'){mesh.userData.interactive={id,label,action};interactables.push(mesh);const glow=new THREE.Mesh(new THREE.RingGeometry(.12,.18,20),new THREE.MeshBasicMaterial({color:0xe7c46f,transparent:true,opacity:.36,side:THREE.DoubleSide}));glow.rotation.x=-Math.PI/2;glow.position.copy(mesh.position);glow.position.y=.04;scene.add(glow);mesh.userData.glow=glow;return mesh}
+// body hit box
+const bodyHit=box('bodyHit',[1.6,1.6,1.8],[-17,1,-.3],new THREE.MeshBasicMaterial({transparent:true,opacity:0}),{cast:false});makeEvidenceMesh('body',bodyHit,'فحص الجثة');
+const bloodMat=mat(0x5e080b,.95);const blood1=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.35,.02,32),bloodMat);blood1.position.set(-16.9,.011,-.28);blood1.receiveShadow=true;scene.add(blood1);const blood2=new THREE.Mesh(new THREE.CylinderGeometry(.5,.62,.015,24),bloodMat);blood2.position.set(-17.85,.012,.48);blood2.receiveShadow=true;scene.add(blood2);const blood3=new THREE.Mesh(new THREE.CylinderGeometry(.32,.42,.014,20),bloodMat);blood3.position.set(-16.15,.012,-.92);blood3.receiveShadow=true;scene.add(blood3);
+const woundHit=box('woundHit',[.4,.4,.4],[-17,1.2,-.7],new THREE.MeshBasicMaterial({transparent:true,opacity:0}),{cast:false});makeEvidenceMesh('wound',woundHit,'فحص أثر الإصابة');const victimIDCard=box('victimIDCard',[.22,.02,.34],[-17.35,.76,.18],mat(0xe7e3d4,.92));makeEvidenceMesh('victimID',victimIDCard,'تفتيش جيب فيصل');const drawerNote=box('drawerNote',[.42,.02,.58],[-18.55,.96,-1.18],mat(0xefe3c8,.92));makeEvidenceMesh('deskNote',drawerNote,'فتح درج المكتب وقراءة المذكرة');const victimPhoneMesh=box('victimPhoneMesh',[.34,.035,.66],[-18.15,.98,-1.15],black);makeEvidenceMesh('victimPhone',victimPhoneMesh,'فتح هاتف فيصل','computer');
+// water glass kitchen
+const glassCup=cyl('glassCup',.10,.28,[15,.95,-13.5],glass);makeEvidenceMesh('wifeGlass',glassCup,'فحص كوب الماء','forensic');
+// kitchen knife
+const knifeBlade=box('knifeBlade',[.05,.035,.62],[19,.98,-14.1],metal);const knifeHandle=box('knifeHandle',[.08,.08,.27],[19,.98,-13.66],black);makeEvidenceMesh('cookKnife',knifeBlade,'فحص سكين المطبخ','forensic');
+// coffee tray and office door print proxy
+const tray=box('tray',[.95,.04,.6],[-15.8,.98,-1.2],brass);makeEvidenceMesh('coffeeTray',tray,'فحص صينية القهوة','forensic');const doorPrint=box('doorPrint',[.05,.18,.18],[-6.02,1.12,.25],new THREE.MeshBasicMaterial({transparent:true,opacity:.05}));makeEvidenceMesh('officeDoor',doorPrint,'مسح مقبض باب المكتب','forensic');
+// laptops
+function laptop(x,y,z,rot=0){const base=box('laptopBase',[.78,.06,.54],[x,y,z],black);const sc=box('laptopScreen',[.78,.5,.05],[x,y+.28,z-.25],black);sc.rotation.x=-.15;sc.rotation.y=rot;return sc}const vLap=laptop(-17,.98,-1.15);makeEvidenceMesh('victimLaptop',vLap,'فتح لابتوب فيصل','computer');const sLap=laptop(-110,.98,-18);makeEvidenceMesh('sonLaptop',sLap,'فتح لابتوب ماجد','computer');
+// wife vanity smart mirror
+const wifeMirror=box('wifeSmartMirror',[1.5,1.1,.06],[-126,1.65,-18.36],glass);makeEvidenceMesh('wifeRoutine',wifeMirror,'قراءة سجل المرآة الذكية','computer');
+// maid schedule tablet
+const maidTab=box('maidTablet',[.48,.035,.68],[-126,.72,14],black);makeEvidenceMesh('maidSchedule',maidTab,'فتح جدول هدى','computer');
+// oven display
+const oven=box('oven',[2.0,1.55,1.1],[10,.78,-19.2],black,{col:true});const ovenScreen=box('ovenScreen',[.7,.26,.04],[10,1.05,-18.64],mat(0x182d37,.25));makeEvidenceMesh('ovenLog',ovenScreen,'قراءة سجل الفرن','computer');
+// victim car cheque + inspect hit
+const cheque=box('cheque',[.42,.02,.75],[39.45,1.2,1.8],mat(0xe8e2cf,.9));makeEvidenceMesh('garageCheque',cheque,'فحص الورقة داخل سيارة فيصل');
+// security parking log
+const secTablet=box('securityTablet',[.5,.04,.7],[107,.98,13],black);makeEvidenceMesh('parkingLog',secTablet,'قراءة سجل البوابة','computer');
+// CCTV console
+const cctvConsole=box('cctvConsole',[1.2,.5,.7],[110,.98,13],black);makeEvidenceMesh('cctvTamper',cctvConsole,'فحص لوحة الكاميرات','cctv');
+// murder weapon basement
+const mw=box('murderWeapon',[.055,.045,.72],[106,.82,-14],metal);box('mwh',[.1,.1,.3],[106,.82,-13.52],black);makeEvidenceMesh('murderWeapon',mw,'فحص أداة الطعن','forensic');
+// fiber proxy on weapon will be unlocked with weapon scan automatically
+// cufflink office
+const cuff=cyl('cufflink',.08,.035,[-23,.05,4.8],brass,[Math.PI/2,0,0]);makeEvidenceMesh('cufflink',cuff,'فحص زر الكم');
+// shoeprint garden
+const shoe=box('shoeprint',[.35,.018,.8],[18,.025,-35],mat(0x342b23,.9),{cast:false});makeEvidenceMesh('shoeprint',shoe,'قياس أثر الحذاء');
+// partner phone evidence in guest room
+const phone=box('partnerPhone',[.34,.035,.65],[-108,.92,8],black);makeEvidenceMesh('partnerPhone',phone,'فحص هاتف خالد','computer');
+// pistol in foyer only, no enemies.
+const gunGroup=new THREE.Group();const gs=new THREE.Mesh(new THREE.BoxGeometry(.28,.14,.62),black),gg=new THREE.Mesh(new THREE.BoxGeometry(.16,.34,.2),black);gg.position.set(0,-.16,.17);gg.rotation.x=-.15;gunGroup.add(gs,gg);gunGroup.position.set(2,1.1,15);scene.add(gunGroup);gs.userData.interactive={id:'pistol',label:'أخذ مسدس الخدمة — 7 طلقات',action:'pistol'};interactables.push(gs);let hasPistol=false,ammo=7;
+// flashlight view model + pistol view model
+const heldFlash=new THREE.Group();const fb=new THREE.Mesh(new THREE.CylinderGeometry(.055,.07,.45,20),black);fb.rotation.x=Math.PI/2;fb.position.set(.38,-.38,-.68);heldFlash.add(fb);const lens=new THREE.Mesh(new THREE.CircleGeometry(.065,20),new THREE.MeshBasicMaterial({color:0xe7f7ff}));lens.position.set(.38,-.38,-.91);heldFlash.add(lens);heldFlash.visible=false;camera.add(heldFlash);const spot=new THREE.SpotLight(0xe8f6ff,95,30,Math.PI/8,.45,1.2);spot.position.set(.35,-.2,-.25);spot.target.position.set(0,-.1,-8);camera.add(spot,spot.target);spot.intensity=0;
+const heldGun=new THREE.Group();const hgs=new THREE.Mesh(new THREE.BoxGeometry(.18,.11,.48),black),hgg=new THREE.Mesh(new THREE.BoxGeometry(.13,.28,.16),black);hgs.position.set(.28,-.28,-.62);hgg.position.set(.28,-.42,-.5);hgg.rotation.x=-.15;heldGun.add(hgs,hgg);heldGun.visible=false;camera.add(heldGun);
+function gunShot(){if(!hasPistol||inCar)return;if(ammo<=0){toast('المخزن فارغ — لا توجد ذخيرة إضافية في هذه القضية');return}ammo--;$('ammoHud').textContent='🔫 '+ammo+' / 7';try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const n=audioCtx.currentTime,b=audioCtx.createBuffer(1,Math.floor(audioCtx.sampleRate*.09),audioCtx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const src=audioCtx.createBufferSource(),g=audioCtx.createGain();src.buffer=b;g.gain.setValueAtTime(.25,n);g.gain.exponentialRampToValueAtTime(.001,n+.09);src.connect(g).connect(audioCtx.destination);src.start(n)}catch{}toast('طلقت رصاصة — المتبقي '+ammo)}
+
+// ---------- RARE SINGLE HORROR: FAST SHADOW ONLY ----------
+let scareUnlocked=false,scareTimer=null,scareCount=0,runner=null,runnerAnim=null,audioCtx=null;
+function makeRunner(){const g=makeHuman('boy',0x08090a,0x050505);g.scale.set(1.06,1.12,1.06);g.traverse(o=>{if(o.isMesh)o.material=mat(0x050607,.96)});g.visible=false;scene.add(g);return g}runner=makeRunner();
+function sting(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const n=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(160,n);o.frequency.exponentialRampToValueAtTime(38,n+.36);g.gain.setValueAtTime(.001,n);g.gain.exponentialRampToValueAtTime(.2,n+.02);g.gain.exponentialRampToValueAtTime(.001,n+.5);o.connect(g).connect(audioCtx.destination);o.start(n);o.stop(n+.52)}catch{}}
+function scheduleScare(){if(!scareUnlocked||scareTimer||scareCount>=4)return;scareTimer=setTimeout(()=>{scareTimer=null;if(!gameStarted||inCar||document.hidden){scheduleScare();return}if(Math.random()<.55)triggerScare();else scheduleScare()},18000+Math.random()*26000)}function triggerScare(){const f=new THREE.Vector3();camera.getWorldDirection(f);f.y=0;f.normalize();const r=new THREE.Vector3(f.z,0,-f.x),base=camera.position.clone().addScaledVector(f,5);const a=base.clone().addScaledVector(r,-4),b=base.clone().addScaledVector(r,4);if(blocked(a.x,a.z)||blocked(b.x,b.z)){scheduleScare();return}scareCount++;runner.visible=true;runner.position.set(a.x,0,a.z);runner.lookAt(b.x,0,b.z);runnerAnim={a,b,t:performance.now(),dur:520+Math.random()*180};sting();scheduleScare()}function updateScare(now){if(!runnerAnim)return;const p=Math.min(1,(now-runnerAnim.t)/runnerAnim.dur);runner.position.lerpVectors(runnerAnim.a,runnerAnim.b,p);runner.position.y=Math.abs(Math.sin(p*Math.PI*10))*.04;if(p>=1){runner.visible=false;runnerAnim=null}}
+
+// ---------- INTERACTION ----------
+const ray=new THREE.Raycaster();ray.far=3.0;
+function addEvidence(id,cloud=true){if(!evidence[id]||collected.has(id))return;collected.add(id);if(id==='murderWeapon'&&!collected.has('blackFiber')){setTimeout(()=>addEvidence('blackFiber'),350)}updateUI();toast('سُجل دليل: '+evidence[id].title);if(collected.size>=4&&!scareUnlocked){scareUnlocked=true;scheduleScare()}if(cloud&&cloudMode&&db)setR(`rooms/${roomCode}/evidence/${id}`,{by:uid,ts:serverTimestamp()}).catch(()=>{})}
+function inspectEvidence(id){const e=evidence[id];if(!e)return;addEvidence(id);$('inspectMeta').textContent=e.tag;$('inspectTitle').textContent=e.title;$('inspectText').textContent=e.text;$('inspectExtra').innerHTML='<b>الاستنتاج:</b> '+e.extra;$('inspect').classList.remove('hidden');if(controls.isLocked)controls.unlock()}
+let pendingForensic='';function openForensic(id){const e=evidence[id];pendingForensic=id;$('forensicTitle').textContent=e?.title||'فحص السطح';$('forensicText').textContent='ثبت الجهاز على السطح ثم ابدأ المسح. سيتم مقارنة النمط مع ملفات الموجودين في القصر.';$('forensicAnim').innerHTML='';$('forensic').classList.remove('hidden');if(controls.isLocked)controls.unlock()}
+const computerData={victimLaptop:{title:'لابتوب فيصل',apps:{'البريد':['رسالة غير مرسلة ١٠:٣٦ مساءً — إلى المستشار القانوني: ابدأ تدقيق تحويلات خالد غدًا.','رسالة سابقة: تم تعليق بعض صلاحيات خالد داخلياً.','بريد داخلي ٩:٤٨ مساءً — تم استدعاء خالد لجلسة مراجعة صباح الغد.'],'الملاحظات':['ملاحظة خاصة: رقم هاتفي الشخصي 055 281 4528','ملاحظة خاصة: رمز فتح جوالي الشخصي 528','ملاحظة: إذا حصل لي شيء فراجعوا تطبيق الشركة وسجل الكاميرات.','ملاحظة: خالد كان آخر شخص ناقشني بعصبية حول التحويلات.'],'تطبيق الشركة':['لوحة الأسهم — مستقرة.','تحويلات غير مفسرة تحت مراجعة داخلية.','ملف الورث: تخصيص 30% من الأسهم لماجد.','تنبيه: صلاحيات خالد المالية معلقة بانتظار التدقيق.'],'الملفات':['مجلد: عقود الشركة','مجلد: صور كاميرات الكراج','ملف نصي: اجتماع مع خالد — متوتر ويرفض الكشف الكامل.']}},victimPhone:{title:'هاتف فيصل',apps:{'المكالمات':['آخر المكالمات الصادرة والواردة:','١٠:٥٢ مساءً — خالد العتيبي (مكالمة فائتة)','١٠:٢٧ مساءً — نورة الروان (تم الرد)','٩:٤٩ مساءً — سامر حداد (تم الرد)','٩:٣٨ مساءً — ماجد الروان (تم الرد)'],'واتساب':['خالد: «لا تفتح ملف التحويلات الليلة.»','فيصل: «غدًا صباحًا سنراجع كل شيء رسميًا.»','خالد: «إذا أصريت بتخرب كل شي.»','نورة: «العشاء جاهز لو احتجت شيئًا.»','ماجد: «سأحضر لك القهوة بعد قليل.»'],'الملاحظات':['اسم الجهاز: iPhone Faisal','الرقم: 055 281 4528','الهاتف كان بجانب اللابتوب ليلة الجريمة.']}},sonLaptop:{title:'لابتوب ماجد',apps:{'المحاضرات':['بوابة الجامعة مفتوحة.','نشاط لوحة المفاتيح مستمر من ١٠:٤١ مساءً حتى ١٠:٥٤ مساءً.'],'الملاحظات':['خطة مشروع التخرج.','تذكير: أبي وعدني بالشيك الأسبوع القادم.'],'المراسلات':['مكالمة جماعية مع زميلين بدأت ١٠:٤٣ مساءً.']}},wifeRoutine:{title:'مرآة نورة الذكية',apps:{'الروتين':['بدء إضاءة المرآة ١٠:٣٤ مساءً.','مؤقت العناية: 14 دقيقة.','مكالمة فعالة من ١٠:٣٧ مساءً إلى ١٠:٥٠ مساءً.']}},maidSchedule:{title:'لوحة خدمة هدى',apps:{'الجدول':['٧:٠٥ مساءً — تنظيف مكتب فيصل.','١٠:٣٥ مساءً — بدء الغسيل بالجناح الخلفي.','١٠:٥٥ مساءً — انتهاء المهمة.','١١:٠٧ مساءً — العثور على الجثة.']}},ovenLog:{title:'سجل فرن المطبخ',apps:{'سجل الحركة':['١٠:٤٠ مساءً — فتح باب الفرن.','حركة متواصلة بالمطبخ بين ١٠:٤١ و١٠:٤٩ مساءً.','١٠:٤٩ مساءً — إغلاق الباب.']}},parkingLog:{title:'سجل الكراج والبوابة',apps:{'البوابة':['٩:٥٣ مساءً — خروج سيارة خالد.','لا يوجد عبور مشاة مسجل باسمه بعد ذلك.','١٠:٤٩ مساءً — اتصال هاتف خالد على شبكة القصر الخاصة.']}},partnerPhone:{title:'هاتف خالد',apps:{'الاتصالات':['اتصال مفقود من الفندق ١٠:٥٢ مساءً.','هاتفه بقي متصلًا بالواي فاي الداخلي حتى ١٠:٤٩ مساءً.'],'رسائل':['رسالة محذوفة جزئيًا: «...التدقيق غدًا سيُنهي كل شيء.»','مسودة غير مرسلة: «فيصل، المشروع معلق لأنك قلبت الطاولة عليّ.»'],'المشروع المشترك':['اسم المشروع: الروان التجاري.','خالد مسؤول عن التوسعة والتمويل الجزئي.','آخر ملاحظة: «فيصل أوقف التوقيع حتى يكتمل التدقيق.»']}},interrogationDesk:{title:'لابتوب كوخ التحقيق',apps:{'اللوحة':['هنا يمكنك استدعاء الشخص المطلوب إلى كوخ التحقيق الخارجي ثم فتح استجوابه المطول.']}}};let currentComputer='';function renderComputerApp(id,app){const data=computerData[id]||{title:'فحص جهاز',apps:{'الملفات':['لا توجد بيانات إضافية.']}};const body=data.apps[app];$('computerMeta').textContent=(evidence[id]?.tag)||'جهاز إلكتروني';$('computerTitle').textContent=data.title+' — '+app;if(typeof body==='object'&&!Array.isArray(body)&&body.locked){$('computerScreen').innerHTML=`<div class="desktopApp"><h3>الجوال الشخصي</h3><p>هذا التطبيق مقفل برمز من 3 أرقام.</p><div id="pinDisplay" class="line">___</div><div class="pinPad">${['1','2','3','4','5','6','7','8','9','مسح','0','فتح'].map(x=>`<button data-pin="${x}">${x}</button>`).join('')}</div><p style="color:#9eb0bc">ابحث عن الرمز داخل الملاحظات.</p></div>`;let pin='';$('computerScreen').querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>{const v=b.dataset.pin;if(v==='مسح')pin='';else if(v==='فتح'){if(pin===body.pin){$('computerScreen').innerHTML='<div class="desktopApp desktopList"><h3>الجوال الشخصي</h3>'+body.content.map(x=>`<div class="line">${x}</div>`).join('')+'</div>'}else toast('رمز خاطئ')}else if(pin.length<3)pin+=v;const d=$('pinDisplay');if(d)d.textContent=pin.padEnd(3,'_')});return}const lines=(Array.isArray(body)?body:body.content)||[];$('computerScreen').innerHTML='<div class="desktopApp desktopList"><h3>'+app+'</h3>'+lines.map(x=>`<div class="line">${x}</div>`).join('')+'</div>'}function renderInterrogationDesk(){const people=['partner','son','wife','cook','maid'];$('computerMeta').textContent='كوخ التحقيق الخارجي';$('computerTitle').textContent='لوحة الاستدعاء والتحقيق';$('computerScreen').innerHTML=`<div class="desktopApp"><h3>استدعاء شاهد</h3><p>اختر الشخص الذي تريد استدعاءه إلى الكوخ ثم افتح الحوار المطول معه.</p><div class="appbar">${people.map(id=>`<button class="appBtn" data-call="${id}">استدعاء ${npcDefs[id].name}</button>`).join('')}</div><div class="desktopList"><div class="line">ملاحظة: خالد هو الأهم في هذه المرحلة لأن مشروعه مع فيصل تعثر وكانت بينهما مشادة حادة.</div><div class="line">بعد الاستدعاء يمكنك سؤاله أسئلة كثيرة، وكلما جمعت أدلة أكثر تظهر لك خيارات أقوى.</div></div></div>`;$('computerScreen').querySelectorAll('[data-call]').forEach(b=>b.onclick=()=>{const id=b.dataset.call;summonNPC(id);if(id==='partner')addEvidence('partnerInterview');setTimeout(()=>openDialogue(id),120)})}function openComputer(id){currentComputer=id;const data=computerData[id]||{title:'فحص جهاز',apps:{'الملفات':['لا توجد بيانات إضافية.']}};$('computerMeta').textContent=evidence[id]?.tag||'جهاز إلكتروني';$('computerTitle').textContent=data.title;if(id==='interrogationDesk'){renderInterrogationDesk();$('computer').classList.remove('hidden');if(controls.isLocked)controls.unlock();return}$('computerScreen').innerHTML=`<div class="appbar">${Object.keys(data.apps).map(a=>`<button class="appBtn" data-app="${a}">${a}</button>`).join('')}</div><div id="appBody"></div>`;$('computer').classList.remove('hidden');$('computerScreen').querySelectorAll('.appBtn').forEach(b=>b.onclick=()=>renderComputerApp(id,b.dataset.app));renderComputerApp(id,Object.keys(data.apps)[0]);if(controls.isLocked)controls.unlock()}
+let wiresDone=false,wireSel=null;const playbackData={garage:{title:'CAM 02 — الكراج',meta:'١٠:٣١ مساءً',lines:['اللقطة تبدأ بهدوء داخل الكراج.','ظل أسود يخرج من الجهة الخلفية لسيارة فيصل.','يبقى منخفضًا ثم يتجه نحو باب الخدمة الداخلي.']},hall:{title:'CAM 07 — الممر قرب المكتب',meta:'١٠:٤٤ مساءً',lines:['يظهر الشخص نفسه بملابس سوداء.','يدخل مكتب فيصل بينما الضحية يعمل على اللابتوب.','بعد دقائق يخرج مسرعًا وهو يخفي يده اليمنى.']},garden:{title:'CAM 09 — باب الخدمة الخلفي',meta:'١٠:٤٨ مساءً',lines:['الظل يغادر باتجاه الحديقة الخلفية.','لا يستخدم البوابة الرئيسية.','هذا يفسر غياب سجله عن نقطة الدخول.']}};function openPlayback(key){const d=playbackData[key];if(!d)return;$('playMeta').textContent='التشغيل الجنائي';$('playTitle').textContent=d.title;$('playText').innerHTML=d.lines.map(x=>`<div class="line">${x}</div>`).join('');$('playScreen').innerHTML=`<span class="rec">● REC ${d.meta}</span><div class="screenSil"></div><div class="wireHint" style="position:absolute;right:12px;bottom:10px">إعادة تشغيل التسجيل المستعاد</div>`;$('cctvPlayback').classList.remove('hidden');$('playSave').onclick=()=>{addEvidence('cctvReplay');toast('تم حفظ التسجيلات كدليل')};if(controls.isLocked)controls.unlock()}function openCCTV(){addEvidence('cctvTamper');buildWires();$('wireBoard').classList.remove('hidden');$('feeds').classList.add('hidden');$('cctvHelp').textContent='أصلح الأسلاك أولاً ثم افتح التسجيلات على الشاشة الرئيسية.';$('cctv').classList.remove('hidden');if(controls.isLocked)controls.unlock()}function buildWires(){if(wiresDone){showFeeds();return}const colors=['red','yellow','blue','green'],right=[...colors].sort(()=>Math.random()-.5);$('wireBoard').innerHTML=`<div class="wireCol">${colors.map(c=>`<button class="wire" data-side="l" data-c="${c}">${c.toUpperCase()}</button>`).join('')}</div><div class="wireCol">${right.map(c=>`<button class="wire" data-side="r" data-c="${c}">${c.toUpperCase()}</button>`).join('')}</div>`;for(const b of $('wireBoard').querySelectorAll('.wire'))b.addEventListener('click',()=>wireClick(b))}function wireClick(b){if(b.classList.contains('done'))return;if(!wireSel){wireSel=b;b.classList.add('sel');return}if(wireSel.dataset.side===b.dataset.side){wireSel.classList.remove('sel');wireSel=b;b.classList.add('sel');return}if(wireSel.dataset.c===b.dataset.c){wireSel.classList.remove('sel');wireSel.classList.add('done');b.classList.add('done');wireSel=null;if($('wireBoard').querySelectorAll('.done').length===8){wiresDone=true;setTimeout(showFeeds,420)}}else{toast('توصيل خاطئ');wireSel.classList.remove('sel');wireSel=null}}function showFeeds(){$('wireBoard').classList.add('hidden');$('feeds').classList.remove('hidden');$('cctvHelp').textContent='تمت استعادة الكاميرات. اضغط على لقطة أو على الشاشة الكبيرة داخل الغرفة.';$('feeds').innerHTML=`<button class="feed" data-play="garage"><span class="rec">● REC ١٠:٣١ مساءً</span><div class="sil"></div><b>CAM 02 — الكراج</b><br>شخص بملابس سوداء يخرج من سيارة فيصل.</button><button class="feed" data-play="hall"><span class="rec">● REC ١٠:٤٤ مساءً</span><div class="sil"></div><b>CAM 07 — الممر</b><br>الشخص نفسه يدخل مكتب فيصل ثم يخرج ١٠:٤٧ مساءً.</button><button class="feed" data-play="garden"><span class="rec">● REC ١٠:٤٨ مساءً</span><div class="sil"></div><b>CAM 09 — باب الخدمة</b><br>يتجه نحو الحديقة الخلفية بدل البوابة.</button><button id="saveCCTV" class="feed"><span class="rec">FORENSIC</span><b>تحليل المسار</b><br>مسار الدخول يفسر لماذا لم تسجل البوابة دخول الجاني.</button>`;$('saveCCTV').addEventListener('click',()=>{addEvidence('cctvReplay');toast('تم حفظ التسجيلات كدليل')},{once:true});$('feeds').querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>openPlayback(b.dataset.play))}
+function openDialogue(id,auto=false){const d=npcDefs[id];if(!d)return;$('dlgMeta').textContent=d.role;$('dlgName').textContent=d.name;$('dlgConversation').innerHTML='';const first=document.createElement('div');first.className='bubble them';first.textContent=d.intro;$('dlgConversation').appendChild(first);$('dlgChoices').innerHTML='';for(const item of d.choices){const q=item.q||item[0],a=item.a||item[1],need=item.need||'';if(need&&!collected.has(need))continue;const b=document.createElement('button');b.className='choice';b.textContent=q;b.addEventListener('click',()=>{const me=document.createElement('div');me.className='bubble me';me.textContent=(playerName||'سيف')+': '+q;const them=document.createElement('div');them.className='bubble them';them.textContent=d.name+': '+a;$('dlgConversation').append(me,them);b.disabled=true;witnessMemory.add(id+'|'+q);updateUI();$('dlgConversation').scrollTop=$('dlgConversation').scrollHeight});$('dlgChoices').appendChild(b)}if(!$('dlgChoices').children.length)$('dlgChoices').innerHTML='<div class="ev"><p>لا توجد أسئلة إضافية حالياً. افحص أدلة أكثر ثم عد للاستجواب.</p></div>';$('dialogue').classList.remove('hidden');if(controls.isLocked)controls.unlock()}
+function greeting(){if(greeted)return;greeted=true;routinesActive=true;const first=$('dlgConversation');$('dlgMeta').textContent='المدخل الرئيسي';$('dlgName').textContent='عائلة الروان وطاقم القصر';first.innerHTML=`<div class="bubble me">${playerName}: السلام عليكم، أنا المحقق ${playerName} من البحث الجنائي. محد يغادر القصر إلى أن ننتهي من المعاينة والأسئلة.</div><div class="bubble them">نورة: أهلًا... فيصل في مكتبه كما وجدناه. نحن جاهزون للتعاون.</div><div class="bubble them">هدى: أنا التي وجدته الساعة ١١:٠٧ مساءً واتصلت بالشرطة.</div><div class="bubble me">${playerName}: ممتاز. سأفحص مسرح الجريمة أولًا: المكتب على اليسار مباشرة من البهو، والمطبخ على اليمين بالخلف. وبعدها سأستخدم كوخ التحقيق الخارجي لاستدعاء خالد إذا احتجت مواجهته.</div>`;$('dlgChoices').innerHTML='';$('dialogue').classList.remove('hidden');$('objective').textContent='ابدأ بمكتب فيصل على اليسار. بعد جمع أول الأدلة افحص كوخ التحقيق الخارجي قرب نقطة الوصول. عند الباب الرئيسي سيظهر لك زر E أو التفاعل بالجوال للدخول بسهولة، ثم استدعِ خالد أو غيره وواصل التحقيق حتى تحدد القاتل.';try{localStorage.setItem('case307_greeted','1')}catch{}for(const [id,n]of Object.entries(npcs)){const p=routines[id][0];n.position.set(p[0],0,p[1])}}
+function interact(){if(inCar){exitCar();return}if(!selected){toast(scannerMode?'وجّه جهاز البصمات نحو سطح قابل للفحص':'اقترب من دليل أو شخص');return}if(selected.userData.npc){openDialogue(selected.userData.npc);return}const d=selected.userData.interactive;if(!d)return;if(d.action==='portal'){camera.position.x=d.to[0];camera.position.z=d.to[1];toast(d.msg||d.label);return}else if(d.action==='forensic')openForensic(d.id);else if(d.action==='computer')openComputer(d.id);else if(d.action==='cctv')openCCTV();else if(d.action==='cctvScreen'){if(!wiresDone){toast('أصلح الأسلاك أولاً ثم افتح التسجيلات');openCCTV()}else openPlayback('hall')}else if(d.action==='pistol'){hasPistol=true;ammo=7;gunGroup.visible=false;heldGun.visible=true;selected.userData.interactive=null;const i=interactables.indexOf(selected);if(i>=0)interactables.splice(i,1);$('ammoHud').textContent='🔫 7 / 7';toast('أخذت مسدس الخدمة — 7 طلقات. لا يوجد مطارد أو قتال في القضية.')}else inspectEvidence(d.id)}
+
+// ---------- UI ----------
+function updateUI(){ $('evCount').textContent=`${collected.size} / ${evidenceTotal}`;const arr=[...collected];$('evidenceList').innerHTML=arr.length?arr.map(id=>{const e=evidence[id];return `<article class="ev"><span class="tag">${e.tag}</span><h3>${e.title}</h3><p>${e.text}</p><p><b>الاستنتاج:</b> ${e.extra}</p></article>`}).join(''):'<p style="color:#91a4b0">لم تسجل أي أدلة بعد.</p>';
+ const names={wife:'نورة الروان',son:'ماجد الروان',cook:'سامر حداد',maid:'هدى سالم',partner:'خالد العتيبي'};$('suspectList').innerHTML=Object.entries(npcDefs).map(([id,d])=>`<article class="ev"><div class="suspectRow"><div><span class="tag">${d.role}</span><h3>${d.name}</h3></div><button data-talk="${id}">استجواب</button></div><p>${d.intro}</p><p>الأسئلة المسجلة: ${[...witnessMemory].filter(x=>x.startsWith(id+'|')).length}/${d.choices.length}</p></article>`).join('');for(const b of $('suspectList').querySelectorAll('[data-talk]'))b.addEventListener('click',()=>openDialogue(b.dataset.talk));
+ $('timelineList').innerHTML=timeline.map(([t,txt,need])=>`<div class="timeItem ${collected.has(need)?'found':''}"><b>${t}</b><p>${collected.has(need)||!need?txt:'تفصيل غير مثبت بعد'}</p></div>`).join('');const facts=[];if(collected.has('body'))facts.push('وقت الوفاة المرجح ١٠:٤٠–١٠:٥٠ مساءً والجاني باغت فيصل وهو عند اللابتوب.');if(collected.has('wifeGlass')&&collected.has('wifeRoutine'))facts.push('بصمات نورة على كوب الماء تتوافق مع روايتها، وسجل جناحها يدعم وجودها بعيدًا عن المكتب.');if(collected.has('cookKnife')&&collected.has('ovenLog'))facts.push('سكين سامر تحمل بصماته لكنها ليست سلاح الجريمة، وسجل الفرن يدعم وجوده بالمطبخ.');if(collected.has('sonLaptop')&&collected.has('coffeeTray'))facts.push('وجود ماجد في المكتب سابقًا مبرر بإيصال القهوة، وسجل لابتوبه يغطي وقت الجريمة.');if(collected.has('victimLaptop'))facts.push('فيصل كان يستعد لبدء تدقيق مالي ضد خالد صباح الغد.');if(collected.has('victimID'))facts.push('تفتيش جيب فيصل يؤكد عدم سرقة مقتنياته وأن الوفاة وقعت تقريبًا عند ١٠:٤٦ مساءً.');if(collected.has('deskNote'))facts.push('مذكرة الدرج توضح أن فيصل كان يواجه خالد مباشرة بخصوص التحويلات المشبوهة.');if(collected.has('victimPhone'))facts.push('هاتف فيصل يكشف مكالمة فائتة ورسائل واتساب متوترة مع خالد قبل الجريمة مباشرة.');if(collected.has('cctvTamper'))facts.push('نظام الكاميرات عُطل يدويًا قبل الجريمة ويحتاج إصلاح الأسلاك لاستعادة اللقطات.');if(collected.has('cctvReplay'))facts.push('الجاني اختبأ في سيارة فيصل ثم دخل المكتب بملابس سوداء وخرج عبر الحديقة.');if(collected.has('partnerPhone')&&collected.has('cufflink'))facts.push('رواية خالد عن مغادرة القصر تتعارض مع هاتفه وزر الكم الموجود خلف ستارة المكتب.');$('progress').innerHTML='<h3>إعادة بناء القضية</h3>'+(facts.length?facts.map(x=>`<p>• ${x}</p>`).join(''):'<p>ابدأ من مكتب فيصل ثم افحص المطبخ والغرف والكراج والبدروم.</p>');
+ const votes=['wife','son','cook','maid','partner'];$('voteGrid').innerHTML=votes.map(id=>`<button class="voteBtn ${selectedVote===id?'selected':''}" data-v="${id}">${names[id]}<br><small>${npcDefs[id].role}</small></button>`).join('');for(const b of $('voteGrid').querySelectorAll('[data-v]'))b.addEventListener('click',()=>{selectedVote=b.dataset.v;updateUI()});}
+function togglePanel(on){$('panel').classList.toggle('open',on!==undefined?on:!$('panel').classList.contains('open'));if($('panel').classList.contains('open')&&controls.isLocked)controls.unlock()}function toggleChat(on){$('chatPanel').classList.toggle('open',on!==undefined?on:!$('chatPanel').classList.contains('open'));if($('chatPanel').classList.contains('open')&&controls.isLocked)controls.unlock()}
+for(const t of document.querySelectorAll('.tab'))t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));t.classList.add('active');$('p-'+t.dataset.p).classList.add('active')});
+$('caseBtn').onclick=()=>togglePanel();$('panelClose').onclick=()=>togglePanel(false);$('chatBtn').onclick=()=>toggleChat();$('chatClose').onclick=()=>toggleChat(false);$('flashBtn').onclick=toggleFlash;$('scanBtn').onclick=toggleScanner;$('dlgClose').onclick=()=>{$('dialogue').classList.add('hidden')};$('inspectClose').onclick=()=>$('inspect').classList.add('hidden');$('forensicClose').onclick=()=>$('forensic').classList.add('hidden');$('computerClose').onclick=()=>$('computer').classList.add('hidden');$('cctvClose').onclick=()=>$('cctv').classList.add('hidden');$('playClose').onclick=()=>$('cctvPlayback').classList.add('hidden');$('endingClose').onclick=()=>{$('ending').classList.add('hidden');togglePanel(true)};
+$('forensicDo').onclick=()=>{if(!pendingForensic)return;$('forensicAnim').innerHTML='<div class="scan"></div><p>جارٍ مطابقة النمط...</p>';setTimeout(()=>{addEvidence(pendingForensic);if(pendingForensic==='murderWeapon')addEvidence('blackFiber');$('forensicAnim').innerHTML='<div class="ev"><b>اكتملت المطابقة.</b><p>'+evidence[pendingForensic].text+'</p></div>';},1200)};$('computerSave').onclick=()=>{if(currentComputer)addEvidence(currentComputer);toast('تم حفظ النتيجة في ملف القضية')};
+function toggleFlash(){flashOn=!flashOn;spot.intensity=flashOn?95:0;heldFlash.visible=flashOn;$('flashBtn').classList.toggle('on',flashOn);$('mFlash').classList.toggle('on',flashOn)}function toggleScanner(){scannerMode=!scannerMode;$('scanBtn').classList.toggle('on',scannerMode);$('mScan').classList.toggle('on',scannerMode);toast(scannerMode?'جهاز البصمات جاهز — اقترب من سطح قابل للفحص':'تم إغلاق جهاز البصمات')}
+$('clearNotes').onclick=()=>{if(confirm('مسح سجل القضية؟')){$('notes').value='';$('notes').dispatchEvent(new Event('input'))}};try{$('notes').value=localStorage.getItem('case307_notes')||''}catch{}let notesTimer;$('notes').addEventListener('input',()=>{try{localStorage.setItem('case307_notes',$('notes').value)}catch{}$('noteState').textContent=cloudMode?'جارٍ الحفظ...':'محفوظ محليًا';clearTimeout(notesTimer);if(cloudMode&&db)notesTimer=setTimeout(()=>setR(`rooms/${roomCode}/notes`,{text:$('notes').value.slice(0,16000),by:uid,name:playerName,ts:serverTimestamp()}),450)});
+
+// ---------- VERDICT ----------
+const culprit='partner';async function submitVote(){if(!selectedVote){toast('اختر مشتبهًا أولًا');return}if(!cloudMode){resolveVotes({local:{choice:selectedVote,name:playerName}});return}await setR(`rooms/${roomCode}/votes/${uid}`,{choice:selectedVote,name:playerName,ts:serverTimestamp()});$('voteStatus').textContent='تم تثبيت اتهامك. ننتظر قرار المحقق الآخر...'}function resolveVotes(v){const list=Object.values(v||{});if(!list.length)return;const correct=list.filter(x=>x.choice===culprit);const names={wife:'نورة',son:'ماجد',cook:'سامر',maid:'هدى',partner:'خالد'};if(list.length===1&&cloudMode){$('voteStatus').textContent=`صوت ${list[0].name} ضد ${names[list[0].choice]}. بانتظار الشريك.`;return}if(correct.length){const who=correct.map(x=>x.name).join(' و '),wrong=list.filter(x=>x.choice!==culprit).map(x=>x.name);$('endingBadge').textContent='✅ القرار صحيح';$('endingStars').textContent='★ ★ ★';$('endingTitle').textContent='تم حل القضية بنجاح';$('endingFoot').textContent='مشهد النهاية: يتم اقتياد خالد إلى السجن، ثم تُقفل القضية بثلاث نجوم تقدير.';$('endingText').innerHTML=wrong.length?`<b>${who}</b> اتهم القاتل الصحيح. خالد العتيبي هو الجاني. ${wrong.join(' و ')} أخطأ في الاستنتاج، لكن القضية حُسمت بفضل الأدلة القوية: سجل الشبكة، تسجيلات الكاميرات، زر الكم K.A. ومسودة التدقيق المالي.`:`أحسنتم — اتهامكم <b>صحيح</b>. خالد العتيبي هو قاتل فيصل. تواجهونه بالأدلة، يعجز عن الإنكار، ثم يُقتاد إلى السجن بعد أن يثبت أنه خرج صوريًا من البوابة ثم اختبأ في سيارة فيصل قبل تنفيذ الجريمة.`;$('voteStatus').textContent='القرار صحيح — تم تشغيل مشهد النهاية.';$('ending').classList.remove('hidden');if(controls.isLocked)controls.unlock()}else{$('voteStatus').innerHTML='الاتهام غير صحيح. الأدلة لا تكفي ضد اختياركم. راجعوا التسجيلات، هاتف خالد، زر الكم ومسودة التدقيق المالي.';toast('الاتهام غير صحيح — واصلوا التحقيق')}}$('submitVote').onclick=submitVote;
+
+// ---------- CAR / MOVEMENT ----------
+const keys={},mobile={x:0,y:0},playerVel={y:0};let onGround=true,mobileRun=false;function exitCar(){inCar=false;carSpeed=0;const side=new THREE.Vector3(carSeat==='passenger'?1.9:-1.9,0,0).applyAxisAngle(new THREE.Vector3(0,1,0),carYaw);camera.position.set(car.position.x+side.x,1.65,car.position.z+side.z);$('objective').textContent='ادخل القصر وابدأ المعاينة. يمكنك الرجوع للسيارة والركوب مرة أخرى.';toast('نزلت من السيارة')}function enterCar(){if(inCar)return;const d=camera.position.distanceTo(car.position);if(d>3.4)return;inCar=true;carSeat=cloudMode&&carSeat==='passenger'?'passenger':'driver';toast(carSeat==='driver'?'ركبت مقعد السائق':'ركبت مقعد الراكب')}
+function updateCar(dt){if(!inCar)return;let th=touchMode?mobile.y:((keys.KeyW?1:0)-(keys.KeyS?1:0)),st=touchMode?mobile.x:((keys.KeyD?1:0)-(keys.KeyA?1:0));if(!cloudMode||carSeat==='driver'){if(Math.abs(th)>.02)carSpeed+=th*(th>0?15:10)*dt;else carSpeed*=Math.pow(.994,dt*60);if(Math.abs(carSpeed)<.02)carSpeed=0;carSpeed=THREE.MathUtils.clamp(carSpeed,-5,18);carSteer=THREE.MathUtils.lerp(carSteer,st,Math.min(1,dt*10));const fac=Math.min(1,Math.max(.35,Math.abs(carSpeed)/7));carYaw-=carSteer*fac*dt*1.4*Math.sign(carSpeed||1);car.position.x+=Math.sin(carYaw)*carSpeed*dt;car.position.z-=Math.cos(carYaw)*carSpeed*dt;car.position.x=THREE.MathUtils.clamp(car.position.x,-72,72);car.position.z=THREE.MathUtils.clamp(car.position.z,25,184);car.rotation.y=carYaw;if(cloudMode&&db&&performance.now()-(updateCar._s||0)>120){updateCar._s=performance.now();setR(`rooms/${roomCode}/vehicle`,{x:car.position.x,z:car.position.z,yaw:carYaw,speed:carSpeed,seats:{driver:carSeat==='driver'?uid:null}}).catch(()=>{})}}const off=(carSeat==='passenger'?passengerOffset:driverOffset).clone().applyAxisAngle(new THREE.Vector3(0,1,0),carYaw).add(car.position);camera.position.copy(off);camera.rotation.set(-.035,carYaw,0);$('zone').textContent=car.position.z>58?'شارع حي الروان':'مدخل القصر';if(car.position.z<75)$('objective').textContent='أوقف السيارة عند بوابة القصر واضغط E / تفاعل للنزول.';$('prompt').dataset.drive='1'}
+function applyStairs(){if(inCar)return;let x=camera.position.x,z=camera.position.z;// ground upper stair
+ if(x>-2.4&&x<2.4&&z<-7&&z>-14.8&&Math.abs(x)<2.4){const p=THREE.MathUtils.clamp((-z-7)/7.8,0,1);camera.position.y=1.65+p*1.75;playerVel.y=0;onGround=true;if(z<-14.45){camera.position.set(-120,1.65,16.5);currentLevel='الطابق العلوي';toast('وصلت إلى الطابق العلوي')}}
+ else if(x>-121.9&&x<-118.1&&z>12.0&&z<18.5){const p=THREE.MathUtils.clamp((18.5-z)/6.5,0,1);camera.position.y=1.65+p*1.3;if(z<12.25){camera.position.set(0,1.65,-13.3);currentLevel='الدور الأرضي';toast('نزلت إلى الدور الأرضي')}}
+ else if(x>2.3&&x<4.9&&z<-15&&z>-20.3){const p=THREE.MathUtils.clamp((-z-15)/5.3,0,1);camera.position.y=1.65-p*.8;playerVel.y=0;onGround=true;if(z<-20.0){camera.position.set(120,1.65,16.5);currentLevel='البدروم';toast('دخلت البدروم')}}
+ else if(x>118.2&&x<121.8&&z>12&&z<18.5){const p=THREE.MathUtils.clamp((18.5-z)/6.5,0,1);camera.position.y=1.65-p*.7;if(z<12.25){camera.position.set(3.6,1.65,-18.8);currentLevel='الدور الأرضي';toast('صعدت إلى الدور الأرضي')}}}
+function tryJump(){if(inCar||!onGround)return;playerVel.y=4.8;onGround=false}
+function zoneUpdate(){if(inCar)return;const x=camera.position.x,z=camera.position.z;let n=currentLevel;if(x<-97)n='الطابق العلوي';else if(x>97)n='البدروم';else if(z>20.5)n='الحديقة الأمامية';else if(z<-21.5)n='الحديقة الخلفية';else if(x<-6&&z>7)n='الصالة الرئيسية';else if(x>6&&z>7)n='غرفة الطعام';else if(x<-6&&z>-6.5)n='مكتب فيصل — مسرح الجريمة';else if(x>6&&z>-6.5)n='المكتبة العائلية';else if(x<-6)n='غرفة الغسيل والخدمة';else if(x>6)n='المطبخ';else n='البهو والدرج';currentLevel=n;$('zone').textContent=n;if(n==='البهو والدرج')$('objective').textContent='اتجه يسارًا إلى مكتب فيصل المفتوح، أو اتبع العلامة الذهبية واللوحات الكبيرة داخل البهو.';if(!greeted&&n==='البهو والدرج')greeting()}
+function updateInteraction(){if(inCar){selected=null;$('crosshair').classList.remove('hot');$('prompt').textContent=car.position.z<78?'E — النزول من السيارة':'قد السيارة نحو القصر';$('prompt').classList.add('show');return}ray.setFromCamera(new THREE.Vector2(0,0),camera);const hits=ray.intersectObjects(interactables,true);selected=null;for(const h of hits){if(h.distance<=3){let o=h.object;if(o.userData.npc||o.userData.interactive){selected=o;break}}}$('crosshair').classList.toggle('hot',!!selected);if(selected){let txt=selected.userData.npc?'التحدث مع '+npcDefs[selected.userData.npc].name:(selected.userData.interactive?.label||'تفاعل');$('prompt').textContent=(touchMode?'تفاعل — ':'E — ')+txt;$('prompt').classList.add('show')}else{const nearCar=camera.position.distanceTo(car.position)<3.2;if(nearCar){$('prompt').textContent=(touchMode?'تفاعل':'E')+' — ركوب السيارة';$('prompt').classList.add('show')}else $('prompt').classList.remove('show')}}
+
+// ---------- NPC ROUTINES ----------
+function updateNPCs(now,dt){if(!routinesActive)return;let i=0;for(const [id,n]of Object.entries(npcs)){if(n.userData.forcedAt){n.position.x+=(n.userData.forcedAt.x-n.position.x)*Math.min(1,dt*4);n.position.z+=(n.userData.forcedAt.z-n.position.z)*Math.min(1,dt*4);n.position.y=Math.sin(now*.002+i)*.012;i++;continue}const pts=routines[id],idx=Math.floor(now/9000+i)%pts.length,p=pts[idx],dx=p[0]-n.position.x,dz=p[1]-n.position.z,d=Math.hypot(dx,dz);if(d>.08){n.position.x+=dx/d*dt*.55;n.position.z+=dz/d*dt*.55;n.rotation.y=Math.atan2(dx,dz)}n.position.y=Math.sin(now*.002+i)*.012;i++}}
+
+// ---------- MOBILE ----------
+const joy=$('joy'),stick=$('stick');let joyId=null,lookId=null,lx=0,ly=0;function joyMove(t){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=t.clientX-cx,dy=t.clientY-cy,ma=r.width*.31,d=Math.hypot(dx,dy)||1;if(d>ma){dx=dx/d*ma;dy=dy/d*ma}mobile.x=dx/ma;mobile.y=-dy/ma;stick.style.transform=`translate(${dx}px,${dy}px)`}function joyReset(){joyId=null;mobile.x=mobile.y=0;stick.style.transform='translate(0,0)'}joy.addEventListener('touchstart',e=>{const t=e.changedTouches[0];joyId=t.identifier;joyMove(t);e.preventDefault()},{passive:false});joy.addEventListener('touchmove',e=>{for(const t of e.changedTouches)if(t.identifier===joyId)joyMove(t);e.preventDefault()},{passive:false});joy.addEventListener('touchend',joyReset,{passive:false});canvas.addEventListener('touchstart',e=>{if(!gameStarted)return;for(const t of e.changedTouches)if(lookId===null&&t.clientX>innerWidth*.35){lookId=t.identifier;lx=t.clientX;ly=t.clientY}if(lookId!==null)e.preventDefault()},{passive:false});canvas.addEventListener('touchmove',e=>{if(inCar)return;for(const t of e.changedTouches)if(t.identifier===lookId){let dx=t.clientX-lx,dy=t.clientY-ly;lx=t.clientX;ly=t.clientY;camera.rotation.y-=dx*.004;camera.rotation.x-=dy*.0037;camera.rotation.x=THREE.MathUtils.clamp(camera.rotation.x,-1.4,1.4)}e.preventDefault()},{passive:false});canvas.addEventListener('touchend',e=>{for(const t of e.changedTouches)if(t.identifier===lookId)lookId=null},{passive:true});$('mInteract').onclick=()=>{if(!inCar&&!selected&&camera.position.distanceTo(car.position)<3.2)enterCar();else interact()};$('mFlash').onclick=toggleFlash;$('mScan').onclick=toggleScanner;$('mJump').onclick=tryJump;$('mCase').onclick=()=>togglePanel();$('mRun').onclick=()=>{mobileRun=!mobileRun;$('mRun').classList.toggle('on',mobileRun)};$('mShoot').onclick=gunShot;
+
+// ---------- KEYBOARD / POINTER ----------
+document.addEventListener('keydown',e=>{if(isTyping())return;keys[e.code]=true;if(e.code==='KeyE'){e.preventDefault();if(!inCar&&!selected&&camera.position.distanceTo(car.position)<3.2)enterCar();else interact()}if(e.code==='KeyF')toggleFlash();if(e.code==='KeyQ')toggleScanner();if(e.code==='Space'){e.preventDefault();tryJump()}if(e.code==='Tab'){e.preventDefault();togglePanel()}if(e.code==='KeyC')toggleChat()});document.addEventListener('keyup',e=>keys[e.code]=false);canvas.addEventListener('click',()=>{if(gameStarted&&!touchMode&&!inCar&&!document.querySelector('.modalWrap:not(.hidden)')&&!$('panel').classList.contains('open')&&!$('chatPanel').classList.contains('open'))controls.lock()});canvas.addEventListener('mousedown',e=>{if(e.button===0&&controls.isLocked&&hasPistol)gunShot()});
+
+// ---------- FIREBASE CO-OP ----------
+const FB={apiKey:'AIzaSyBHuaYyAxIBqspvaxm0mI0AUNYLcfQjw7g',authDomain:'ffffffffffffff-ec3f8.firebaseapp.com',databaseURL:'https://ffffffffffffff-ec3f8-default-rtdb.firebaseio.com/',projectId:'ffffffffffffff-ec3f8',storageBucket:'ffffffffffffff-ec3f8.firebasestorage.app',messagingSenderId:'882980817297',appId:'1:882980817297:web:08b4efb792abcc06f3f230'};let F={};async function initCloud(){if(db&&uid)return true;try{const [a,u,d]=await Promise.all([import('https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js')]);F={...a,...u,...d};firebaseApp=F.initializeApp(FB);auth=F.getAuth(firebaseApp);await F.signInAnonymously(auth);uid=auth.currentUser.uid;db=F.getDatabase(firebaseApp);return true}catch(e){console.error(e);toast('تعذر الاتصال بالسحابة — استخدم اللعب الفردي');return false}}function refR(p){return F.ref(db,p)}function setR(p,v){return F.set(refR(p),v)}function serverTimestamp(){return F.serverTimestamp()}
+async function createRoom(){playerName=$('playerName').value.trim()||'سيف';if(!await initCloud())return;roomCode=randomCode();await setR(`rooms/${roomCode}/meta`,{created:serverTimestamp(),host:uid,version:9,culprit});await setR(`rooms/${roomCode}/vehicle`,{x:0,z:168,yaw:0,speed:0,seats:{driver:uid}});carSeat='driver';await joinRoom(roomCode,true)}async function joinRoom(code,created=false){playerName=$('playerName').value.trim()||'سيف';if(!await initCloud())return;roomCode=(code||$('roomInput').value).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);const meta=await F.get(refR(`rooms/${roomCode}/meta`));if(!meta.exists()){toast('الغرفة غير موجودة');return}const ps=(await F.get(refR(`rooms/${roomCode}/players`))).val()||{};if(Object.keys(ps).filter(x=>x!==uid).length>=2){toast('الغرفة ممتلئة');return}const veh=(await F.get(refR(`rooms/${roomCode}/vehicle`))).val()||{seats:{}};if(veh.seats?.driver===uid)carSeat='driver';else if(!veh.seats?.driver){carSeat='driver';await setR(`rooms/${roomCode}/vehicle/seats/driver`,uid)}else{carSeat='passenger';await setR(`rooms/${roomCode}/vehicle/seats/passenger`,uid)}cloudMode=true;await F.onDisconnect(refR(`rooms/${roomCode}/players/${uid}`)).remove();await setR(`rooms/${roomCode}/players/${uid}`,{name:playerName,gender:selectedGender,x:0,y:1.4,z:168,yaw:0,inCar:true,seat:carSeat,joined:serverTimestamp()});setupListeners();startGame();$('cloudDot').classList.add('ok');$('cloudText').textContent='متصل';$('roomHud').textContent=' • '+roomCode;toast(`دخلت الغرفة ${roomCode} — ${carSeat==='driver'?'أنت السائق':'أنت الراكب'}`)}
+function setupListeners(){F.onValue(refR(`rooms/${roomCode}/players`),s=>{const ps=s.val()||{};onlinePlayers=Object.keys(ps).length;const other=Object.entries(ps).find(([id])=>id!==uid);if(other){remoteUid=other[0];remoteState=other[1];ensureRemote(other[1])}else if(remoteAvatar){remoteAvatar.visible=false}});F.onValue(refR(`rooms/${roomCode}/vehicle`),s=>{const v=s.val();if(!v)return;if(carSeat!=='driver'){car.position.x=v.x??car.position.x;car.position.z=v.z??car.position.z;carYaw=v.yaw??carYaw;car.rotation.y=carYaw;carSpeed=v.speed??0}});F.onValue(refR(`rooms/${roomCode}/evidence`),s=>{for(const id of Object.keys(s.val()||{}))addEvidence(id,false)});F.onValue(refR(`rooms/${roomCode}/notes`),s=>{const v=s.val();if(v&&document.activeElement!==$('notes')){$('notes').value=v.text||'';$('noteState').textContent='آخر تعديل: '+(v.name||'الشريك')}});F.onValue(refR(`rooms/${roomCode}/votes`),s=>{const v=s.val()||{};if(Object.keys(v).length)resolveVotes(v)});F.onValue(refR(`rooms/${roomCode}/chat`),s=>renderChat(Object.values(s.val()||{}).sort((a,b)=>(a.ts||0)-(b.ts||0))))}
+function ensureRemote(st){if(!remoteAvatar){remoteAvatar=makeHuman(st.gender||'girl',st.gender==='girl'?0x5e4962:0x324c60);scene.add(remoteAvatar)}remoteAvatar.visible=!st.inCar}function updateRemote(){if(!remoteAvatar||!remoteState)return;remoteAvatar.position.x=THREE.MathUtils.lerp(remoteAvatar.position.x,remoteState.x||0,.14);remoteAvatar.position.y=0;remoteAvatar.position.z=THREE.MathUtils.lerp(remoteAvatar.position.z,remoteState.z||0,.14);remoteAvatar.rotation.y=remoteState.yaw||0;remoteAvatar.visible=!remoteState.inCar}
+let posSend=0;function sendPos(now){if(!cloudMode||!db||now-posSend<160)return;posSend=now;const d=new THREE.Vector3();camera.getWorldDirection(d);setR(`rooms/${roomCode}/players/${uid}`,{name:playerName,gender:selectedGender,x:camera.position.x,y:camera.position.y,z:camera.position.z,yaw:Math.atan2(d.x,d.z),inCar,seat:carSeat,updated:serverTimestamp()}).catch(()=>{})}
+function renderChat(arr){$('chatMsgs').innerHTML=arr.slice(-60).map(m=>`<div class="ev"><b>${m.name||'محقق'}</b><p>${m.text||''}</p><small>${fmtTime(m.ts)}</small></div>`).join('');$('chatMsgs').scrollTop=$('chatMsgs').scrollHeight}async function sendChat(){const text=$('chatInput').value.trim();if(!text)return;if(!cloudMode){toast('الشات يحتاج غرفة مشتركة');return}await F.push(refR(`rooms/${roomCode}/chat`),{uid,name:playerName,text:text.slice(0,300),ts:serverTimestamp()});$('chatInput').value=''}$('chatSend').onclick=sendChat;$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
+
+// ---------- START ----------
+for(const b of document.querySelectorAll('[data-g]'))b.addEventListener('click',()=>{selectedGender=b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('active',x===b))});$('singleBtn').onclick=()=>{playerName=$('playerName').value.trim()||'سيف';cloudMode=false;carSeat='driver';startGame()};$('createBtn').onclick=createRoom;$('joinBtn').onclick=()=>joinRoom();function startGame(){gameStarted=true;$('intro').classList.add('hidden');$('hud').classList.remove('hidden');camera.position.set(0,1.4,168);car.position.set(0,0,168);carYaw=0;car.rotation.y=0;carSpeed=0;inCar=true;flashOn=false;spot.intensity=0;heldFlash.visible=false;$('ammoHud').textContent=hasPistol?'🔫 '+ammo+' / 7':'🔫 —';updateUI();try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)()}catch{}toast(touchMode?'استخدم العصا لقيادة السيارة — تفاعل للنزول':'W أمام • S خلف • A يسار • D يمين • E للنزول');setTimeout(()=>toast('بعد دخول القصر: اجمع الأدلة، استجوب كل شخص جيدًا، ثم حدّد القاتل الحقيقي في نهاية التحقيق.'),1100)}
+
+// ---------- ANIMATION ----------
+let last=performance.now(),walk=0;function animate(now=performance.now()){requestAnimationFrame(animate);if(!gameStarted){renderer.render(scene,camera);return}let dt=Math.min(.035,(now-last)/1000);last=now;if(inCar)updateCar(dt);else{const old=camera.position.clone(),run=(keys.ShiftLeft||mobileRun)?1.55:1,speed=3.1*run*dt,tx=touchMode?mobile.x:((keys.KeyD?1:0)-(keys.KeyA?1:0)),ty=touchMode?mobile.y:((keys.KeyW?1:0)-(keys.KeyS?1:0));if(Math.abs(ty)>.02)controls.moveForward(speed*ty);if(Math.abs(tx)>.02)controls.moveRight(speed*tx);if(blocked(camera.position.x,camera.position.z)){const nx=camera.position.x,nz=camera.position.z;camera.position.set(nx,camera.position.y,old.z);if(blocked(camera.position.x,camera.position.z)){camera.position.set(old.x,camera.position.y,nz);if(blocked(camera.position.x,camera.position.z))camera.position.copy(old)}}if(!onGround){playerVel.y-=11.5*dt;camera.position.y+=playerVel.y*dt;if(camera.position.y<=1.65){camera.position.y=1.65;playerVel.y=0;onGround=true}}else if(camera.position.y<1.63)camera.position.y=1.65;applyStairs();walk+=dt*(Math.abs(tx)+Math.abs(ty))*7}zoneUpdate();updateInteraction();updateNPCs(now,dt);updateScare(now);updateRemote();sendPos(now);renderer.render(scene,camera)}
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});updateUI();animate();
+</script>
+</body></html>
